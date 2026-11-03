@@ -45,6 +45,7 @@ Thumbs.db
 .claude/settings.local.json
 .hermes/
 
+
 # Personal health protocols (see SECURE.md)
 protocols/[REDACTED]-REDACTED/
 routines/[REDACTED]-REDACTED-loop.md
