@@ -30,6 +30,13 @@ def sibling_agent_skills() -> Path | None:
     return next((c for c in candidates if (c / "scripts" / "plugin_registry.py").is_file()), None)
 
 
+def git(*args: str, cwd: Path) -> None:
+    """git in a scratch folder, free of the variables that tie a hook's git calls to its repo."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    subprocess.run(["git", "-c", "user.email=t@example.invalid", "-c", "user.name=t", *args],
+                   cwd=cwd, capture_output=True, text=True, check=True, env=env)
+
+
 class Forwarder(unittest.TestCase):
     """Copies the forwarder into a temp tree, so no real checkout is found by accident."""
 
@@ -49,8 +56,9 @@ class Forwarder(unittest.TestCase):
         script.write_text(STAND_IN, encoding="utf-8")
         return root
 
-    def run_forwarder(self, *args, agent_skills: Path | None = None):
+    def run_forwarder(self, *args, agent_skills: Path | None = None, extra_env: dict | None = None):
         env = {k: v for k, v in os.environ.items() if k != "DEMIURGE_AGENT_SKILLS"}
+        env.update(extra_env or {})
         env["HOME"] = env["USERPROFILE"] = str(self.tmp / "home")
         if agent_skills is not None:
             env["DEMIURGE_AGENT_SKILLS"] = str(agent_skills)
@@ -63,6 +71,40 @@ class Forwarder(unittest.TestCase):
         self.assertEqual(out.returncode, 3, out.stderr)
         self.assertEqual(json.loads(out.stdout),
                          ["--project", str(self.repo), "--bundle", "baseline-coding", "--check"])
+
+    def add_linked_worktree(self) -> Path:
+        """Makes self.repo a git repo and returns a worktree of it that holds the forwarder."""
+        git("init", "-q", cwd=self.repo)
+        git("commit", "-q", "--allow-empty", "-m", "init", cwd=self.repo)
+        worktree = self.tmp / "elsewhere" / "wt-demiurge"
+        git("worktree", "add", "-q", "--detach", str(worktree), cwd=self.repo)
+        (worktree / "scripts").mkdir()
+        self.script = worktree / "scripts" / "sync_bundles.py"
+        shutil.copy(SCRIPT, self.script)
+        return worktree
+
+    def test_linked_worktree_uses_the_sibling_of_the_main_checkout(self):
+        worktree = self.add_linked_worktree()
+        self.add_canonical(self.repo.parent / "agent-skills")
+        competing = self.add_canonical(worktree.parent / "agent-skills")
+        (competing / "scripts" / "sync_bundles.py").write_text("print('competing')\n",
+                                                               encoding="utf-8")
+        out = self.run_forwarder("--check")
+        self.assertEqual(out.returncode, 3, out.stdout + out.stderr)
+        self.assertEqual(json.loads(out.stdout), ["--project", str(worktree), "--check"])
+
+    def test_git_variables_set_by_a_hook_do_not_move_the_main_checkout(self):
+        worktree = self.add_linked_worktree()
+        self.add_canonical(self.repo.parent / "agent-skills")
+        other = self.tmp / "third" / "other"
+        other.mkdir(parents=True)
+        git("init", "-q", cwd=other)
+        for name in ("GIT_DIR", "GIT_COMMON_DIR"):
+            with self.subTest(name):
+                out = self.run_forwarder("--check", extra_env={name: str(other / ".git")})
+                self.assertEqual(out.returncode, 3, out.stdout + out.stderr)
+                self.assertEqual(json.loads(out.stdout),
+                                 ["--project", str(worktree), "--check"])
 
     def test_a_project_argument_from_the_caller_comes_last_and_wins(self):
         self.add_canonical(self.repo.parent / "agent-skills")

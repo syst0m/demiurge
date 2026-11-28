@@ -31,7 +31,7 @@ python scripts/sync_bundles.py --profile ../agent-skills/profiles/global.json --
 
 The forwarder behaves as follows:
 
-- It finds `agent-skills` through `$DEMIURGE_AGENT_SKILLS`, then the sibling folder, then `~/Documents/code/agent-skills`.
+- It finds `agent-skills` through `$DEMIURGE_AGENT_SKILLS`, then the sibling folder of the main checkout, then `~/Documents/code/agent-skills`.
 - It passes every argument through. A `--project` from the caller wins.
 - It returns the exit code of the canonical script: 0 clean, 1 drift or refused, 2 usage error.
 - Without an `agent-skills` checkout, a check prints a NOTE and exits 0, and `--apply` exits 2. Public CI takes the NOTE path, so it checks no bundle.
@@ -49,8 +49,8 @@ Reads the working tree (staged, unstaged, untracked), separates source from test
 CI wiring:
 
 - .agents/local-ci.json test command runs sync_bundles.py --bundle baseline-coding --check
-- pre-commit bundle-parity hook runs the same check
-- .claude/settings.json registers two Stop hooks (internal + claude-code formats) calling testing_matrix_gate.py --json
+- pre-commit bundle-parity hook runs sync_bundles.py --bundle baseline-coding --commit-gate
+- .claude/settings.json registers two Stop hooks. One calls testing_matrix_gate.py --json --hook-format claude-code. The other calls ledger_hook.py --event stop
 
 ## What's still pending
 
