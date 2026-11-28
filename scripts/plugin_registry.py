@@ -12,6 +12,9 @@ Status per (harness, plugin):
 
 Registry: agent-skills/plugins/registry.json (one entry per plugin).
 
+agent-skills owns this file. demiurge holds a copy for its public CI, which cannot read
+agent-skills. A demiurge test fails when the two differ.
+
 Usage:
   python scripts/plugin_registry.py status --harness claude-code --profile profiles/global.json
   python scripts/plugin_registry.py exclusions --harness hermes --bundle baseline-coding
@@ -37,11 +40,12 @@ def hermes_root() -> Path:
 
 
 def registry_path() -> Path:
-    """agent-skills/plugins/registry.json, found the same way sync_bundles finds bundles."""
+    """plugins/registry.json: $DEMIURGE_AGENT_SKILLS, this checkout, then agent-skills."""
     env = os.environ.get("DEMIURGE_AGENT_SKILLS")
     here = Path(__file__).resolve().parent.parent
     candidates = [Path(env)] if env else []
-    candidates += [here.parent / "agent-skills", _home() / "Documents" / "code" / "agent-skills"]
+    candidates += [here, here.parent / "agent-skills",
+                   _home() / "Documents" / "code" / "agent-skills"]
     for c in candidates:
         if (c / "plugins" / "registry.json").is_file():
             return c / "plugins" / "registry.json"

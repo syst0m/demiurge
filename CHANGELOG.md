@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.20.0] - 2026-11-28
+
+### Changed
+
+- **Bundle materializer:** `agent-skills` owns `sync_bundles.py`. The script here forwards to it and passes this checkout as the project. It needs `agent-skills` 1.72.0 or later. Without an `agent-skills` checkout, a check prints a NOTE and exits 0, and `--apply` exits 2.
+- **Plugin registry:** `scripts/plugin_registry.py` is a copy of the `agent-skills` original. A test fails when the two differ and an `agent-skills` checkout is present.
+- **Docs:** `docs/SKILL_BUNDLES.md` describes the forwarder and points to the `agent-skills` doc for the behaviour.
+
+### Tests
+
+- The materializer behaviour tests moved to `agent-skills`. `scripts/test_sync_bundles.py` tests the forwarder and the registry copy.
+
 ## [0.19.3] - 2026-11-26
 
 ### Fixed
