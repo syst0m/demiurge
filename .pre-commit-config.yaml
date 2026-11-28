@@ -62,8 +62,8 @@ repos:
         stages: [pre-push]
 
       - id: bundle-parity
-        name: The baseline-coding bundle is materialized and current
-        entry: python scripts/sync_bundles.py --bundle baseline-coding --check
+        name: The baseline-coding bundle settings are current
+        entry: python scripts/sync_bundles.py --bundle baseline-coding --commit-gate
         language: system
         pass_filenames: false
         always_run: true
