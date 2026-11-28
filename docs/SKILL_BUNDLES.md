@@ -36,7 +36,7 @@ The forwarder behaves as follows:
 - It returns the exit code of the canonical script: 0 clean, 1 drift or refused, 2 usage error.
 - Without an `agent-skills` checkout, a check prints a NOTE and exits 0, and `--apply` exits 2. Public CI takes the NOTE path, so it checks no bundle.
 
-Use an `agent-skills` checkout at version 1.72.0 or later. An older checkout runs the older script, which enables no plugin.
+Use an `agent-skills` checkout at version 1.73.0 or later. The `bundle-parity` hook passes `--commit-gate`, which first exists in 1.73.0. An older checkout exits 2 on that flag and blocks every commit.
 
 `scripts/plugin_registry.py` is a copy of the `agent-skills` original, for `check_harness_parity.py` and `sync-skills.sh`. `scripts/test_sync_bundles.py` fails when the two differ and an `agent-skills` checkout is present. Change the original first, then copy it here.
 
