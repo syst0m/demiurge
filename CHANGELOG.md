@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.20.0] - 2026-11-28
+
+### Changed
+
+- **Bundle materializer:** `agent-skills` owns `sync_bundles.py`. The script here forwards to it and passes this checkout as the project. It needs `agent-skills` 1.73.0 or later. Without an `agent-skills` checkout, a check prints a NOTE and exits 0, and `--apply` exits 2.
+- **Plugin registry:** `scripts/plugin_registry.py` is a copy of the `agent-skills` original. A test fails when the two differ and an `agent-skills` checkout is present.
+- **Docs:** `docs/SKILL_BUNDLES.md` describes the forwarder and points to the `agent-skills` doc for the behaviour.
+- **Commit gate:** the `bundle-parity` hook passes `--commit-gate`. Only the tracked Claude settings block a commit. Other drift prints a WARN line.
+- **Ponytail:** `.claude/settings.json` enables `ponytail@ponytail`.
+
+### Fixed
+
+- **Forwarder lookup:** a linked worktree finds the sibling `agent-skills` folder of the main checkout. Before, an `agent-skills` worktree next to a `demiurge` worktree was picked.
+- **Git hooks:** the lookup runs `git` without `GIT_DIR`, `GIT_WORK_TREE`, `GIT_COMMON_DIR` and `GIT_INDEX_FILE`, so a hook's variables do not move the main checkout.
+- **Docs:** the CI wiring block in `docs/SKILL_BUNDLES.md` says that the `bundle-parity` hook runs `--commit-gate`, and that one of the two Stop hooks calls the testing gate.
+
+### Tests
+
+- The materializer behaviour tests moved to `agent-skills`. `scripts/test_sync_bundles.py` tests the forwarder and the registry copy.
+
 ## [0.19.3] - 2026-11-26
 
 ### Fixed

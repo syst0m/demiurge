@@ -19,45 +19,26 @@ Seven manifests live in `bundles/`:
 
 ## Materializer: scripts/sync_bundles.py
 
-Materializes bundles into each harness's native plugin shape.
+The private `agent-skills` repo owns the materializer. `scripts/sync_bundles.py` in this repo forwards to `agent-skills/scripts/sync_bundles.py` and passes this checkout as the project. `agent-skills/docs/SKILL_BUNDLES.md` describes the targets, the guards, the plugin statuses and the `enabledPlugins` write.
 
 ```
-python scripts/sync_bundles.py --apply        # all bundles, this repo (project scope)
 python scripts/sync_bundles.py --check        # report drift, write nothing
 python scripts/sync_bundles.py --bundle baseline-coding --apply
 python scripts/sync_bundles.py --bundle writing --project ~/code/app --apply
 python scripts/sync_bundles.py --scope global --apply
+python scripts/sync_bundles.py --profile ../agent-skills/profiles/global.json --scope global --apply
 ```
 
-Exit codes: 0 clean, 1 drift or refused, 2 usage error.
+The forwarder behaves as follows:
 
-Targets:
+- It finds `agent-skills` through `$DEMIURGE_AGENT_SKILLS`, then the sibling folder of the main checkout, then `~/Documents/code/agent-skills`.
+- It passes every argument through. A `--project` from the caller wins.
+- It returns the exit code of the canonical script: 0 clean, 1 drift or refused, 2 usage error.
+- Without an `agent-skills` checkout, a check prints a NOTE and exits 0, and `--apply` exits 2. Public CI takes the NOTE path, so it checks no bundle.
 
-| Harness | Target |
-| --- | --- |
-| antigravity | `<root>/.agents/plugins/<bundle>/plugin.json` + `skills/` |
-| claude-code | `<root>/.claude/skills/<skill>` links + `.claude/settings.json` `hooks.Stop` + `enabledPlugins` (see below) |
-| hermes | `%LOCALAPPDATA%/hermes/plugins/<bundle>/plugin.yaml` + `skills/` plus `plugins.enabled` in `config.yaml` |
+Use an `agent-skills` checkout at version 1.73.0 or later. The `bundle-parity` hook passes `--commit-gate`, which first exists in 1.73.0. An older checkout exits 2 on that flag and blocks every commit.
 
-A bundle or profile may carry a `"plugins"` list of names from `agent-skills/plugins/registry.json` (for example `"ponytail"`). The registry gives each plugin's id per harness and the skills it provides. A plugin is used only where its harness supports it and it is installed there (`scripts/plugin_registry.py status`):
-
-- `USE`: installed. Claude Code: the id is merged as `true` into `enabledPlugins` of `<project>/.claude/settings.local.json`, or `~/.claude/settings.json` at global scope. Existing keys are never removed or flipped. Hermes: the id joins `plugins.enabled`. The skills the plugin provides are not deployed standalone (`SKIP`).
-- `FALLBACK`: supported but not installed. The standalone skills are deployed and the install command is printed. Sync never installs plugin code.
-- `UNSUPP`: the harness has no build of the plugin. The standalone skills are deployed.
-
-Machine-wide plugins go in `profiles/global.json` (agent-skills). Apply with `--profile <file> --scope global`. A profile alone enables plugins and deploys no skills. `--check` reports `DRIFT claude-code plugin <id> not enabled`. Invalid settings JSON is refused (exit 1) and the file is left unchanged.
-
-Claude Code does not auto-load `.claude/plugins/<name>/` without a marketplace install record, so there is no bundle directory for it. The Hermes desktop gateway never loads `./.hermes/plugins`, so `--scope project` still targets the user dir for Hermes and says so.
-
-Guards:
-
-- a bundle skill missing from every library is a hard error
-- a target holding different real content is refused, never overwritten
-- `--check` writes nothing and exits 1 on drift
-
-Symlinks are preferred; on Windows without Developer Mode the materializer falls back to a recursive copy and reports `copy` instead of `link`.
-
-`--scope project` (default) writes `<project>/.agents\.claude\.hermes/plugins/<bundle>/`; `--scope global` writes the harness home. `--project` selects the repo. `--bundle` and `--harness` are repeatable.
+`scripts/plugin_registry.py` is a copy of the `agent-skills` original, for `check_harness_parity.py` and `sync-skills.sh`. `scripts/test_sync_bundles.py` fails when the two differ and an `agent-skills` checkout is present. Change the original first, then copy it here.
 
 ## Gate: scripts/testing_matrix_gate.py
 
@@ -68,8 +49,8 @@ Reads the working tree (staged, unstaged, untracked), separates source from test
 CI wiring:
 
 - .agents/local-ci.json test command runs sync_bundles.py --bundle baseline-coding --check
-- pre-commit bundle-parity hook runs the same check
-- .claude/settings.json registers two Stop hooks (internal + claude-code formats) calling testing_matrix_gate.py --json
+- pre-commit bundle-parity hook runs sync_bundles.py --bundle baseline-coding --commit-gate
+- .claude/settings.json registers two Stop hooks. One calls testing_matrix_gate.py --json --hook-format claude-code. The other calls ledger_hook.py --event stop
 
 ## What's still pending
 
@@ -84,7 +65,7 @@ demiurge/bundles/ is public — it is published to GitHub with every release. It
 Personal bundles live in a separate directory outside this repo (for example ~/bundles/personal/). The materializer's --bundles-dir flag selects the manifest directory:
 
 ```
-# Public demiurge bundles (default bundles_dir = this repo's bundles/)
+# Default bundles_dir = agent-skills/bundles/
 python scripts/sync_bundles.py --bundle baseline-coding --apply
 
 # Personal bundles (never published)
