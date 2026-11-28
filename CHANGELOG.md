@@ -15,6 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Commit gate:** the `bundle-parity` hook passes `--commit-gate`. Only the tracked Claude settings block a commit. Other drift prints a WARN line.
 - **Ponytail:** `.claude/settings.json` enables `ponytail@ponytail`.
 
+### Fixed
+
+- **Forwarder lookup:** a linked worktree finds the sibling `agent-skills` folder of the main checkout. Before, an `agent-skills` worktree next to a `demiurge` worktree was picked.
+- **Git hooks:** the lookup runs `git` without `GIT_DIR`, `GIT_WORK_TREE`, `GIT_COMMON_DIR` and `GIT_INDEX_FILE`, so a hook's variables do not move the main checkout.
+- **Docs:** the CI wiring block in `docs/SKILL_BUNDLES.md` says that the `bundle-parity` hook runs `--commit-gate`, and that one of the two Stop hooks calls the testing gate.
+
 ### Tests
 
 - The materializer behaviour tests moved to `agent-skills`. `scripts/test_sync_bundles.py` tests the forwarder and the registry copy.
