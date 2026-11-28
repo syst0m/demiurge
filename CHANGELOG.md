@@ -9,9 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **Bundle materializer:** `agent-skills` owns `sync_bundles.py`. The script here forwards to it and passes this checkout as the project. It needs `agent-skills` 1.72.0 or later. Without an `agent-skills` checkout, a check prints a NOTE and exits 0, and `--apply` exits 2.
+- **Bundle materializer:** `agent-skills` owns `sync_bundles.py`. The script here forwards to it and passes this checkout as the project. It needs `agent-skills` 1.73.0 or later. Without an `agent-skills` checkout, a check prints a NOTE and exits 0, and `--apply` exits 2.
 - **Plugin registry:** `scripts/plugin_registry.py` is a copy of the `agent-skills` original. A test fails when the two differ and an `agent-skills` checkout is present.
 - **Docs:** `docs/SKILL_BUNDLES.md` describes the forwarder and points to the `agent-skills` doc for the behaviour.
+- **Commit gate:** the `bundle-parity` hook passes `--commit-gate`. Only the tracked Claude settings block a commit. Other drift prints a WARN line.
+- **Ponytail:** `.claude/settings.json` enables `ponytail@ponytail`.
 
 ### Tests
 
