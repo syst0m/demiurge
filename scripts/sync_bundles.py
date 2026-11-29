@@ -7,7 +7,7 @@ repo as the project, so the path that CI and the hooks name keeps working. Every
 passes through, and a --project from the caller wins.
 
 Search order for agent-skills: $DEMIURGE_AGENT_SKILLS, the sibling folder of the main checkout
-of this repo, then ~/Documents/code/agent-skills.
+of this repo, then C:/code/agent-skills.
 
 Exit codes are those of the canonical script. Without an agent-skills checkout, a check
 prints a NOTE and exits 0 (public CI cannot read the private repo), and --apply exits 2.

@@ -31,7 +31,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python C:\\Users\\User\\Documents\\code\\demiurge\\scripts\\testing_matrix_gate.py --json --hook-format claude-code",
+            "command": "python C:\\code\\demiurge\\scripts\\testing_matrix_gate.py --json --hook-format claude-code",
             "timeout": 30
           }
         ]
