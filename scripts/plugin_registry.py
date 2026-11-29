@@ -45,7 +45,7 @@ def registry_path() -> Path:
     here = Path(__file__).resolve().parent.parent
     candidates = [Path(env)] if env else []
     candidates += [here, here.parent / "agent-skills",
-                   _home() / "Documents" / "code" / "agent-skills"]
+                   Path("C:/code") / "agent-skills"]
     for c in candidates:
         if (c / "plugins" / "registry.json").is_file():
             return c / "plugins" / "registry.json"

@@ -44,7 +44,7 @@ def canonical_script() -> Optional[Path]:
     env = os.environ.get("DEMIURGE_AGENT_SKILLS")
     roots = [Path(env)] if env else []
     roots += [main_checkout_root(REPO).parent / "agent-skills",
-              Path.home() / "Documents" / "code" / "agent-skills"]
+              Path("C:/code") / "agent-skills"]
     scripts = (root / "scripts" / "sync_bundles.py" for root in roots)
     return next((s for s in scripts if s.is_file()), None)
 
