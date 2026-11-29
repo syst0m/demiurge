@@ -1,9 +1,9 @@
 {
   "schema": "demiurge.claims.compiled.v1",
   "research_version": "1.3.5",
-  "sources_sha256": "ce00701345d634b0a209628699fe9be605503a7ee2e45d2ca49d2a78dd85bcaa",
-  "research_sha256": "3ee29d62fa7827b7a85820a2494c998a61ed054d128d189ed0d93671fbb72963",
-  "snapshot_sha256": "665f359ffc5316f0b24728e77c05faed2e0ad52a060096cb76baf60c168517df",
+  "sources_sha256": "7580225d890c473eb5320cc1952f8a3c54125d70125a020cdf7e6c0ea3fb9dc3",
+  "research_sha256": "354ebdde47c16bd4191be999901901bd833a7f68d3da036496adacd0798eb41b",
+  "snapshot_sha256": "9983323fba34f7a267191bcec97d5bc6c402a5178b94416ba754f64e5df4db95",
   "enforced": false,
   "claims": [
     {
@@ -488,11 +488,11 @@
         {
           "scope": null,
           "asserted": "SETTLED",
-          "effective": "SETTLED",
-          "unverified": true
+          "effective": "VENDOR",
+          "unverified": false
         }
       ],
-      "claim_sha256": "4a326b30962ac9259139e96363133afc9eb368de6656bdfbd034b1ed2777339d",
+      "claim_sha256": "6bf61255a56cc559eb870dad4d0a13c1dd53f9b7e69293a332fbb87fd0a60ff6",
       "rules": [
         "R-MA-1",
         "R-SUB-1"
@@ -1278,10 +1278,10 @@
     }
   ],
   "counts": {
-    "SETTLED": 47,
+    "SETTLED": 46,
     "CONTESTED": 11,
     "EMERGING": 13,
-    "VENDOR": 4,
-    "UNVERIFIED": 56
+    "VENDOR": 5,
+    "UNVERIFIED": 55
   }
 }

@@ -3,7 +3,7 @@
 ```yaml
 version: 2.0.0
 derived_from:
-  - RESEARCH.md v1.3.5 (2026-11-21) snapshot_sha256:665f359ffc5316f0b24728e77c05faed2e0ad52a060096cb76baf60c168517df  # agentic engineering generally
+  - RESEARCH.md v1.3.5 (2026-11-21) snapshot_sha256:9983323fba34f7a267191bcec97d5bc6c402a5178b94416ba754f64e5df4db95  # agentic engineering generally
   - references/EVIDENCE.md v1.0.0 (2026-09-04)  # generating skills and harnesses
 maintained_by: marcus
 audience: machine — Marcus reads this to generate agents

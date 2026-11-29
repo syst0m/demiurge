@@ -152,7 +152,7 @@ Evidence reasons (a contrasting, retracted or second vendor source) lower a grad
 
 ## 7. Multi-agent
 
-<!-- claim:ma.cognition-stance --> `[SETTLED]` `[UNVERIFIED]` Cognition's 2026 stance:
+<!-- claim:ma.cognition-stance --> `[VENDOR]` Cognition's 2026 stance:
 > **Agents contribute intelligence instead of direct actions. Writes stay single-threaded.**
 
 *Works:* Fresh-context reviewer; pairing two frontier models.
