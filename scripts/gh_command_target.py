@@ -39,6 +39,7 @@ class Segment:
     words: List[Word] = field(default_factory=list)
     sep: str = ""
     heredoc: str = ""
+    piped: bool = False  # the operator before it was `|`
 
 
 HEREDOC = re.compile(r"<<(-?)[ \t]*(['\"]?)\\?([\w.-]+)\2")
@@ -84,7 +85,7 @@ def _scan(text: str, i: int, posix: bool, out: List[Segment], depth: int) -> int
         if segment.words:
             segment.sep = sep
             out.append(segment)
-            segment = Segment(nested=depth > 0)
+            segment = Segment(nested=depth > 0, piped=sep == "|")
 
     def substitution(start: int, unquoted: bool) -> int:
         end = _scan(text, start + 2, posix, out, depth + 1)
@@ -208,6 +209,8 @@ REDIRECTORS = {"xargs", "find", "parallel", "ssh", "wsl"}
 PREFIXES = {"(", ")", "{", "}", "!", "if", "then", "elif", "else", "while", "until", "do", "time",
             "command", "builtin"}
 SHELLS = {"bash", "sh", "zsh", "dash", "ksh", "pwsh", "powershell", "cmd", "ssh", "wsl", "su"}
+# A shell flag whose next word is the script, so the shell does not read its script from a pipe.
+SCRIPT_FLAG = re.compile(r"-[a-z]*c|(?i:-command|/c)")
 ENV_SETTERS = {"export", "declare", "typeset", "readonly", "local", "set", "env", "setx", "set-item"}
 # Text that moves or names the target inside a command the gate does not follow, such as `bash -c`.
 MOVES = re.compile(r"(?<![\w-])(?i:cd|chdir|pushd|popd|sl|set-location|push-location)(?![\w-])"
@@ -363,6 +366,13 @@ def targets(command: str, base: Optional[str], posix: bool,
             if blocked(joined):
                 repos.extend(_gh_repos(args))
             continue
+        # A group or loop piped into a shell feeds it text that the checks below treat as data.
+        if segment.piped and name in SHELLS \
+                and not any(SCRIPT_FLAG.fullmatch(a.text) and b.text != "-" for a, b in zip(args, args[1:])):
+            raise Unreadable(f"`{name}` reads its script from a pipe")
+        # PowerShell prints a lone variable. A POSIX shell runs it.
+        if start < len(words) and not words[start].literal and (posix or args):
+            raise Unreadable("a variable or substitution is the command")
         is_data = name in ("cat", "echo", "printf") or (name == "git" and first[:1] in (["commit"], ["tag"]))
         if is_data and segment.sep != "|":
             continue
