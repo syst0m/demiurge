@@ -7,7 +7,8 @@ import sys
 import tempfile
 import time
 import unittest
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import chdir, redirect_stderr, redirect_stdout
+from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -231,6 +232,245 @@ class GateTest(unittest.TestCase):
         with mock.patch.dict(os.environ, {"GH_MINUTES_MODE": "local"}), redirect_stdout(io.StringIO()) as out:
             self.assertEqual(gate.main(["--status", "--json"]), 0)
         self.assertEqual(json.loads(out.getvalue())["mode"], "local")
+
+
+class StubRepos:
+    """gh stub: `repo view` answers for the named repo, else for the directory it runs in.
+
+    A repo whose name ends in `priv` is private with no Actions evidence (LOCAL). Others are public (GITHUB).
+    """
+
+    def __init__(self, dirs):
+        self.dirs = {path.resolve(): name for path, name in dirs.items()}
+
+    def __call__(self, args, timeout=0, cwd=None):
+        if args[:2] != ["repo", "view"]:
+            return None
+        if args[2].startswith("--"):
+            name = self.dirs.get(Path(cwd or os.getcwd()).resolve())
+        else:
+            name = "/".join(args[2].rstrip("/").split("/")[-2:]).lower()
+        if name is None:
+            return None
+        return {"nameWithOwner": name, "isPrivate": name.endswith("priv")}
+
+
+class TargetRepoTest(unittest.TestCase):
+    """The gate judges the repository that the command targets. No GH_MINUTES_MODE here: detect() runs."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name).resolve()
+        self.pub, self.priv, self.plain = (self.root / n for n in ("pub", "priv", "plain"))
+        for path in (self.pub, self.priv, self.plain):
+            path.mkdir()
+        env = mock.patch.dict(os.environ, {"GH_MINUTES_CACHE_DIR": str(self.root / "cache")})
+        env.start()
+        self.addCleanup(env.stop)
+        for name in ("GH_MINUTES_MODE", "GH_REPO", "CDPATH"):
+            os.environ.pop(name, None)
+        stub = mock.patch.object(gate, "run_gh", StubRepos({self.pub: "o/pub", self.priv: "o/priv"}))
+        stub.start()
+        self.addCleanup(stub.stop)
+
+    def run_hook(self, raw, process_dir):
+        out, err = io.StringIO(), io.StringIO()
+        with chdir(process_dir), mock.patch("sys.stdin", io.StringIO(raw)), redirect_stdout(out), redirect_stderr(err):
+            code = gate.main(["--hook"])
+        return code, out.getvalue(), err.getvalue()
+
+    def claude(self, command, session, process_dir=None, tool="Bash"):
+        """Claude Code: the hook process and the payload `cwd` are both the session folder."""
+        payload = {"tool_name": tool, "cwd": str(session), "tool_input": {"command": command}}
+        code, _, err = self.run_hook(json.dumps(payload), process_dir or session)
+        return code, err
+
+    def antigravity(self, command, workspace, cwd=None):
+        args = {"CommandLine": command, **({"Cwd": str(cwd)} if cwd else {})}
+        payload = {"toolCall": {"name": "run_command", "args": args}, "conversationId": "c",
+                   "workspacePaths": [str(workspace)]}
+        _, out, _ = self.run_hook(json.dumps(payload), self.plain)
+        return json.loads(out)
+
+    def assert_all(self, expected, session, commands):
+        for command in commands:
+            with self.subTest(command=command[:120]):
+                code, err = self.claude(command, session)
+                self.assertEqual(code, expected, err)
+
+    def test_leading_cd_into_a_public_repo_allows_from_a_session_with_no_repo(self):
+        self.assert_all(0, self.plain, [f'cd "{self.pub.as_posix()}" && gh pr create --repo o/pub --fill'])
+
+    def test_leading_cd_into_a_private_repo_blocks_from_a_public_session(self):
+        code, err = self.claude(f'cd "{self.priv.as_posix()}" && gh pr create --fill', self.pub)
+        self.assertEqual(code, 2)
+        self.assertIn("o/priv", err)
+
+    def test_relative_and_chained_cd(self):
+        self.assert_all(0, self.root, ["cd pub\ngh pr create", "cd plain && cd ../pub; gh pr create"])
+        self.assert_all(2, self.pub, ["cd ../priv && gh pr create", "cd ../plain; cd ../priv\ngh pr merge 1"])
+
+    def test_repo_flag_names_a_private_target(self):
+        self.assert_all(2, self.pub, [
+            "gh pr create --repo o/priv", "gh pr create --repo=o/priv", "gh pr create -R o/priv",
+            "gh pr create -Ro/priv", "gh pr create -R=o/priv", "gh -R o/priv pr create",
+            'gh pr create --repo "o/priv"', "gh pr create --fill \\\n  --repo o/priv",
+            "url=$(gh pr create -R o/priv)", "(gh pr create -R o/priv)",
+            "gh pr merge 3 -R https://github.com/o/priv", "gh workflow run ci.yml -R o/priv",
+            "gh run rerun 5 -R github.com/o/priv",
+        ])
+
+    def test_repo_flag_names_a_public_target(self):
+        self.assert_all(0, self.plain, [
+            "gh pr create --repo o/pub", "gh -R o/pub pr create", "gh pr create --fill \\\n  --repo o/pub",
+            'url=$(gh pr create -R o/pub --fill) && echo "$url"',
+            "gh pr create -R o/pub && gh pr merge 1 -R O/PUB",
+        ])
+
+    def test_pr_url_and_api_path_name_the_target(self):
+        self.assert_all(2, self.pub, [
+            "gh pr merge https://github.com/o/priv/pull/3",
+            "gh api repos/o/priv/pulls -f title=x",
+            "gh api -X PUT /repos/o/priv/pulls/3/merge",
+        ])
+        self.assert_all(0, self.plain, [
+            "gh pr merge https://github.com/o/pub/pull/3",
+            "gh api repos/o/pub/pulls -f title=x",
+        ])
+
+    def test_api_placeholders_resolve_from_the_command_directory(self):
+        command = "gh api repos/{owner}/{repo}/pulls -f title=x"
+        self.assert_all(0, self.plain, [f'cd "{self.pub.as_posix()}" && {command}'])
+        self.assert_all(2, self.pub, [f'cd "{self.priv.as_posix()}" && {command}'])
+
+    def test_gh_repo_in_the_environment_is_the_target(self):
+        with mock.patch.dict(os.environ, {"GH_REPO": "o/priv"}):
+            self.assert_all(2, self.pub, ["gh pr create"])
+        with mock.patch.dict(os.environ, {"GH_REPO": "o/pub"}):
+            self.assert_all(0, self.plain, ["gh pr create"])
+
+    def test_targets_that_disagree_block(self):
+        for command in ("gh pr create -R o/pub && gh pr merge 1 -R o/pub2",
+                        f'cd "{self.priv.as_posix()}" && gh pr create -R o/pub',
+                        "gh pr create -R o/pub -R o/pub2",
+                        "gh pr merge https://github.com/o/pub2/pull/1 -R o/pub",
+                        "gh pr merge 1 -R o/pub2 && gh pr create",
+                        "gh pr create -R o/pub2 && timeout 9 gh pr merge 1"):
+            with self.subTest(command=command):
+                code, err = self.claude(command, self.pub)
+                self.assertEqual(code, 2)
+                self.assertIn("disagree", err)
+
+    def test_a_target_the_gate_cannot_read_blocks(self):
+        priv = self.priv.as_posix()
+        self.assert_all(2, self.pub, [
+            'cd "$WT" && gh pr create', "cd missing-dir; gh pr create", "cd - && gh pr create",
+            "cd && gh pr create", f'pushd "{priv}" && gh pr create', f'(cd "{priv}" && gh pr create)',
+            f'echo hi; cd "{priv}" && gh pr create', f'cd "{priv}" | gh pr create',
+            f'cd "{priv}" || gh pr create', f'cd "{priv}" & gh pr create',
+            f'if true; then cd "{priv}"; fi; gh pr create', "source ./env.sh && gh pr create",
+            "GH_REPO=o/priv gh pr create", "export GH_REPO=o/priv; gh pr create",
+            'export "GH_REPO=o/priv"; gh pr create', "GIT_DIR=x gh pr create",
+            "gh repo set-default o/priv && gh pr create", "git remote set-url origin u && gh pr create",
+            'gh pr create -R "$REPO"', "gh pr create $FLAGS", 'gh pr merge "$PR_URL"',
+            "gh pr create -dR o/priv", "gh pr create -R ghe.example.com/o/pub", "gh pr create --repo",
+            'gh api graphql -f query="mutation{createPullRequest(input:{})}"',
+            'gh api "repos/$R/pulls" -f title=x',
+            f'bash -c "cd \'{priv}\' && gh pr create"', 'bash -c "gh pr create -R o/priv"',
+            f'env -C "{priv}" gh pr create', "timeout 9 gh pr create -R o/priv",
+            'echo "gh pr create -R o/priv" | bash', f'bash <<\'EOF\'\ncd "{priv}"\ngh pr create\nEOF',
+            'gh pr create --title "unclosed', "gh pr create " + "$(" * 3000 + ")" * 3000,
+        ])
+
+    def test_a_cd_that_may_not_reach_the_call_blocks(self):
+        pub, priv = self.pub.as_posix(), self.priv.as_posix()
+        self.assert_all(2, self.priv, [
+            f'cd "{pub}" && echo x & gh pr create',  # the whole `cd && echo` runs in a background subshell
+        ])
+        self.assert_all(2, self.pub, [
+            f'go() {{ cd "{priv}"; }}; go; gh pr create', f'iex "cd {priv}"; gh pr create',
+        ])
+
+    def test_a_call_run_through_another_program_blocks_when_its_target_is_open(self):
+        self.assert_all(2, self.pub, [
+            "gh pr list --json url -q .[].url | xargs -n1 gh pr merge",
+            "ssh host gh pr create", "wsl gh pr create",
+            'timeout 9 gh pr merge "$URL"', "timeout 9 gh pr create $(cat flags)",
+            'CMD="gh pr create -R o/priv"; $CMD',
+        ])
+
+    def test_spaced_backslash_continuation_is_read_without_a_posix_shell(self):
+        decision = self.antigravity("gh pr create --fill \\\n  --repo o/priv", self.pub)["decision"]
+        self.assertEqual(decision, "deny")
+
+    @unittest.skipUnless(os.name == "nt", "without a Bash tool name, only Windows reads a non-POSIX shell")
+    def test_a_path_ending_in_a_backslash_does_not_hide_the_next_line(self):
+        command = f'echo C:\\x\\\ncd "{self.priv}"; gh pr create'
+        self.assertEqual(self.antigravity(command, self.pub)["decision"], "deny")
+
+    def test_quoted_merge_values_do_not_count_as_a_pull_request_argument(self):
+        self.assert_all(0, self.plain, [
+            'gh pr merge 3 -R o/pub --match-head-commit "$SHA" --author-email "$MAIL"',
+        ])
+
+    def test_disagreement_stops_before_more_gh_calls(self):
+        stub = mock.Mock(wraps=gate.run_gh)
+        with mock.patch.object(gate, "run_gh", stub):
+            self.claude(" && ".join(f"gh pr merge 1 -R o/r{n}" for n in range(9)), self.pub)
+        self.assertEqual(stub.call_count, 2)
+
+    def test_text_that_only_mentions_a_target_does_not_count(self):
+        cd = f'cd "{self.pub.as_posix()}" && '
+        body = ('"$(cat <<\'EOF\'\n- don\'t cd away or pass --repo o/priv\n'
+                'gh pr merge https://github.com/o/priv/pull/1\nEOF\n)"')
+        self.assert_all(0, self.plain, [
+            cd + f'git push -u origin b && gh pr create --title "follow cd" --body {body}',
+            cd + 'git commit -m "gh pr create: follow cd and --repo" && gh pr create --fill',
+            cd + "gh pr create --fill # -R o/priv",
+            cd + 'gh pr create --body "--repo=o/priv" --title x',
+            cd + 'gh pr create --head "$(git branch --show-current)"',
+            cd + "gh pr create --head $(git branch --show-current)",
+            "# open the PR\n" + cd + "gh pr create --fill 2>&1 | tail -3",
+        ])
+
+    def test_payload_cwd_is_the_command_directory(self):
+        code, err = self.claude("gh pr create", self.priv, process_dir=self.plain)
+        self.assertEqual(code, 2)
+        self.assertIn("o/priv", err)
+        self.assertEqual(self.claude("gh pr create", self.pub, process_dir=self.plain)[0], 0)
+
+    def test_block_message_reads_the_local_flow_of_the_target(self):
+        with mock.patch.object(gate, "repo_flow", return_value="") as flow:
+            self.claude(f'cd "{self.priv.as_posix()}" && gh pr create', self.pub)
+        self.assertTrue(flow.called)
+        self.assertEqual(Path(flow.call_args.kwargs["cwd"]), self.priv)
+
+    def test_unreadable_payload_blocks_without_an_override(self):
+        self.assertEqual(self.run_hook("{not json gh pr create", self.pub)[0], 2)
+
+    @unittest.skipUnless(os.name == "nt", "Git Bash drive paths exist on Windows only")
+    def test_git_bash_drive_path(self):
+        drive, rest = self.pub.as_posix().split(":", 1)
+        self.assert_all(0, self.plain, [f'cd "/{drive.lower()}{rest}" && gh pr create'])
+
+    @unittest.skipUnless(os.name == "nt", "backslash paths exist on Windows only")
+    def test_unquoted_backslash_path_depends_on_the_shell(self):
+        command = f"cd {self.pub}; gh pr create"
+        self.assertEqual(self.claude(command, self.plain, tool="PowerShell")[0], 0)
+        self.assertEqual(self.claude(command, self.pub, tool="Bash")[0], 2)
+
+    def test_antigravity_command_directory_beats_the_workspace(self):
+        self.assertEqual(self.antigravity("gh pr create", self.pub, cwd=self.priv)["decision"], "deny")
+        self.assertEqual(self.antigravity("gh pr create", self.priv, cwd=self.pub)["decision"], "allow")
+
+    def test_antigravity_command_names_the_target(self):
+        self.assertEqual(self.antigravity(f'cd "{self.priv}"; gh pr create', self.pub)["decision"], "deny")
+        self.assertEqual(self.antigravity("gh pr create -R o/pub", self.priv)["decision"], "allow")
+
+    def test_antigravity_workspace_path_is_the_fallback_directory(self):
+        self.assertEqual(self.antigravity("gh pr create", self.pub)["decision"], "allow")
+        self.assertEqual(self.antigravity("gh pr create", self.priv)["decision"], "deny")
 
 
 if __name__ == "__main__":
