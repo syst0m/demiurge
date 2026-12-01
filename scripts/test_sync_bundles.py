@@ -17,17 +17,19 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REPO = HERE.parent
 SCRIPT = HERE / "sync_bundles.py"
 
 STAND_IN = "import json, sys\nprint(json.dumps(sys.argv[1:]))\nsys.exit(3)\n"
 
+sys.path.insert(0, str(HERE))
+from sync_bundles import canonical_script  # noqa: E402
 
-def sibling_agent_skills() -> Path | None:
-    env = os.environ.get("DEMIURGE_AGENT_SKILLS")
-    candidates = [Path(env)] if env else []
-    candidates += [REPO.parent / "agent-skills", Path.home() / "Documents" / "code" / "agent-skills"]
-    return next((c for c in candidates if (c / "scripts" / "plugin_registry.py").is_file()), None)
+
+def registry_original() -> Path | None:
+    """plugin_registry.py of the agent-skills checkout that the forwarder runs."""
+    script = canonical_script()
+    original = script.with_name("plugin_registry.py") if script else None
+    return original if original and original.is_file() else None
 
 
 def git(*args: str, cwd: Path) -> None:
@@ -119,9 +121,11 @@ class Forwarder(unittest.TestCase):
         out = self.run_forwarder(agent_skills=chosen)
         self.assertEqual(out.stdout.strip(), "chosen")
 
-    def test_home_checkout_is_the_last_fallback(self):
+    def test_no_fixed_path_is_searched(self):
         self.add_canonical(self.tmp / "home" / "Documents" / "code" / "agent-skills")
-        self.assertEqual(self.run_forwarder("--check").returncode, 3)
+        out = self.run_forwarder("--check")
+        self.assertEqual(out.returncode, 0, out.stdout + out.stderr)
+        self.assertIn("NOTE", out.stderr)
 
     def test_check_without_agent_skills_notes_it_and_passes(self):
         out = self.run_forwarder("--bundle", "baseline-coding", "--check")
@@ -134,13 +138,13 @@ class Forwarder(unittest.TestCase):
         self.assertIn("ERROR", out.stderr)
 
 
-@unittest.skipUnless(sibling_agent_skills(), "no agent-skills checkout that holds plugin_registry.py")
+@unittest.skipUnless(registry_original(), "no agent-skills checkout that holds plugin_registry.py")
 class RegistryCopy(unittest.TestCase):
     def test_plugin_registry_matches_the_agent_skills_original(self):
         def text(path: Path) -> str:
             return path.read_text(encoding="utf-8").replace("\r\n", "\n")
 
-        original = sibling_agent_skills() / "scripts" / "plugin_registry.py"
+        original = registry_original()
         self.assertEqual(text(HERE / "plugin_registry.py"), text(original),
                          f"copy {original} over scripts/plugin_registry.py")
 

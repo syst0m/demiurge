@@ -24,7 +24,7 @@
 | [PII Control Redesign — Draft](PII_CONTROL_REDESIGN.md) | Draft design for the PII gate. Marcus evaluates and implements it; nothing is measured yet. |
 | [PII Gate Handoff for Marcus](PII_MARCUS_HANDOFF.md) | Draft handoff of the PII gate work to Marcus, dated 2026-11-18. |
 | [Scholarly Connectors on CI — Plan](superpowers/plans/2026-11-23-scholarly-connectors-ci.md) | Steps to run the scite, Undermind and Consensus MCP connectors in GitHub Actions. |
-| [ADR index](adr/README.md) | Architecture decision records, including [0001: single-output trope gate](adr/0001-trope-gate-single-output.md) and [0002: global Stop-hook block cap](adr/0002-global-stop-hook-block-cap.md). |
+| [ADR index](adr/README.md) | Architecture decision records, including [0001: single-output trope gate](adr/0001-trope-gate-single-output.md), [0002: global Stop-hook block cap](adr/0002-global-stop-hook-block-cap.md) and [0003: bundle materializer owner](adr/0003-agent-skills-owns-bundle-materializer.md). |
 | [Claims Ledger](CLAIMS_LEDGER.md) | Claim anchors, sources, and the `grade_cap` rule. |
 | [Run Ledger](RUN_LEDGER.md) | Failure intake from real skill runs. |
 | [Skill Registry](SKILL_REGISTRY.md) | Local inventory of skills. |

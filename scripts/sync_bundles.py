@@ -6,8 +6,8 @@ agent-skills/scripts/sync_bundles.py is the one implementation. This file runs i
 repo as the project, so the path that CI and the hooks name keeps working. Every argument
 passes through, and a --project from the caller wins.
 
-Search order for agent-skills: $DEMIURGE_AGENT_SKILLS, the sibling folder of the main checkout
-of this repo, then C:/code/agent-skills.
+Search order for agent-skills: $DEMIURGE_AGENT_SKILLS, then the agent-skills folder next to the
+main checkout of this repo. No fixed path is searched.
 
 Exit codes are those of the canonical script. Without an agent-skills checkout, a check
 prints a NOTE and exits 0 (public CI cannot read the private repo), and --apply exits 2.
@@ -43,8 +43,7 @@ def main_checkout_root(project: Path) -> Path:
 def canonical_script() -> Optional[Path]:
     env = os.environ.get("DEMIURGE_AGENT_SKILLS")
     roots = [Path(env)] if env else []
-    roots += [main_checkout_root(REPO).parent / "agent-skills",
-              Path("C:/code") / "agent-skills"]
+    roots.append(main_checkout_root(REPO).parent / "agent-skills")
     scripts = (root / "scripts" / "sync_bundles.py" for root in roots)
     return next((s for s in scripts if s.is_file()), None)
 

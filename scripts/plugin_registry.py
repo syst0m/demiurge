@@ -24,11 +24,29 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Set
 
 HARNESSES = ("antigravity", "claude-code", "hermes")
+# Git sets these for a hook. With them set, `git -C <folder>` answers for the hook's repo.
+GIT_REPO_VARIABLES = ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE")
+
+
+def main_checkout_root(project: Path) -> Path:
+    """The main checkout of a linked worktree. Outside git, the folder itself."""
+    env = {k: v for k, v in os.environ.items() if k not in GIT_REPO_VARIABLES}
+    try:
+        common = subprocess.run(["git", "-C", str(project), "rev-parse", "--git-common-dir"],
+                                capture_output=True, text=True, check=True, env=env).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return project
+    path = Path(common)
+    if not path.is_absolute():
+        path = project / path
+    path = path.resolve()
+    return path.parent if path.name == ".git" else project
 
 
 def _home() -> Path:
@@ -40,12 +58,12 @@ def hermes_root() -> Path:
 
 
 def registry_path() -> Path:
-    """plugins/registry.json: $DEMIURGE_AGENT_SKILLS, this checkout, then agent-skills."""
+    """plugins/registry.json: $DEMIURGE_AGENT_SKILLS, this checkout, then the agent-skills folder
+    next to the main checkout."""
     env = os.environ.get("DEMIURGE_AGENT_SKILLS")
     here = Path(__file__).resolve().parent.parent
     candidates = [Path(env)] if env else []
-    candidates += [here, here.parent / "agent-skills",
-                   Path("C:/code") / "agent-skills"]
+    candidates += [here, main_checkout_root(here).parent / "agent-skills"]
     for c in candidates:
         if (c / "plugins" / "registry.json").is_file():
             return c / "plugins" / "registry.json"
