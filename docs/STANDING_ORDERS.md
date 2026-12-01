@@ -53,11 +53,17 @@ forms block:
 - a later directory change, `source`, `eval` or `iex`, or a background `&` after a leading `cd`
 - `GH_REPO`, `GH_HOST` or `GIT_DIR` set in the command, `gh repo set-default`, or a `git remote` change
 - a nested shell or wrapper that carries its own target, and any call run by `xargs` or `ssh`
+- a variable or substitution as the command (in PowerShell, only when it has arguments)
+- a pipe into a shell that gets no `-c` or `-Command` script
+- a variable or substitution in a shell script: after `-c` or `-Command`, in a here-string, or in an
+  unquoted heredoc
 - a `gh api graphql` pull request mutation, or a repository on a host other than github.com
 - a hook payload that the gate cannot read
 
 Commit messages, `--title` and `--body` text, and text that `cat` or `echo` prints (without a pipe) do
 not count as targets. A script file or a shell function from your profile is invisible to the gate.
+Other text that a command builds at run time can also hide a target, as in `timeout 5 $x` or
+`python -c "$x"`.
 With `--command` (OpenCode) on Windows, the gate reads PowerShell paths, so a `/c/...` path blocks.
 `GH_MINUTES_MODE` skips the target check.
 

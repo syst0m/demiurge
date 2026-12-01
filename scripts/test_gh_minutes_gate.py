@@ -417,6 +417,27 @@ class TargetRepoTest(unittest.TestCase):
             "printf x | bash -c 'cat' && gh pr create", "false || bash notes.sh; gh pr create",
         ])
 
+    def test_a_shell_script_that_holds_an_expansion_blocks(self):
+        hide = 'x=$(echo "gh pr create -R o/priv"); '
+        self.assert_all(2, self.pub, [hide + form for form in (
+            'bash -c "$x"', 'bash -lc "$x"', 'bash -Ec "$x"', 'bash -c -- "$x"',
+            'bash <<< "$x"', 'bash <<<"$x"', "bash <<EOF\n$x\nEOF", "sh <<-EOF\n\t$x\n\tEOF",
+            "bash <<EOF\n`cat script`\nEOF",
+            'timeout 5 bash -c "$x"', 'env sh -c "$x"', 'wsl -e bash -c "$x"',
+            'pwsh -C "$x"', 'pwsh -Comm "$x"', 'cmd /c "$x"',
+        )])
+
+    def test_a_shell_script_with_no_expansion_does_not_block(self):
+        self.assert_all(0, self.pub, [
+            'bash -c \'echo "$HOME"\' > "$LOG" && gh pr create',
+            "bash <<'EOF'\necho \"$HOME\"\nEOF\ngh pr create",
+            "bash <<\\EOF\necho $HOME\nEOF\ngh pr create",
+            "bash <<EOF\necho costs 5$\nEOF\ngh pr create",
+            "bash <<< 'a$b' && gh pr create",
+            "cat <<EOF\n$HOME\nEOF\ngh pr create",
+            'bash "$HOME/notes.sh" && gh pr create',
+        ])
+
     @unittest.skipUnless(os.name == "nt", "without a Bash tool name, only Windows reads a non-POSIX shell")
     def test_powershell_prints_a_lone_variable(self):
         command = "$url = gh pr create --fill\n$url"
