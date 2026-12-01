@@ -400,6 +400,28 @@ class TargetRepoTest(unittest.TestCase):
             'CMD="gh pr create -R o/priv"; $CMD',
         ])
 
+    def test_text_that_runs_as_a_command_from_an_expansion_blocks(self):
+        self.assert_all(2, self.pub, [
+            '$(echo "gh pr create -R o/priv")', 'x=$(echo "gh pr create -R o/priv"); $x',
+        ])
+
+    def test_text_that_a_group_pipes_into_a_shell_blocks(self):
+        echo = 'echo "gh pr create -R o/priv"'
+        self.assert_all(2, self.pub, [
+            f"{{ {echo}; }} | bash", f"for n in 1; do {echo}; done | sh", f"{{ {echo}; }} |\nbash -s",
+            f"{{ {echo}; }} | pwsh -NoProfile -Command -",
+        ])
+
+    def test_a_pipe_into_a_shell_that_has_its_own_script_does_not_block(self):
+        self.assert_all(0, self.pub, [
+            "printf x | bash -c 'cat' && gh pr create", "false || bash notes.sh; gh pr create",
+        ])
+
+    @unittest.skipUnless(os.name == "nt", "without a Bash tool name, only Windows reads a non-POSIX shell")
+    def test_powershell_prints_a_lone_variable(self):
+        command = "$url = gh pr create --fill\n$url"
+        self.assertEqual(self.antigravity(command, self.pub)["decision"], "allow")
+
     def test_spaced_backslash_continuation_is_read_without_a_posix_shell(self):
         decision = self.antigravity("gh pr create --fill \\\n  --repo o/priv", self.pub)["decision"]
         self.assertEqual(decision, "deny")
