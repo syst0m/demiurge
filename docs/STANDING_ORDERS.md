@@ -25,6 +25,42 @@ In `LOCAL` mode the hook blocks `gh pr create`, `gh pr merge`, `gh workflow run`
 and `gh release create`, stay open. A repo can name its local commands in `.agents/local-ci.json`
 (`{"test": "...", "release": "..."}`); the block message prints them.
 
+`--status` reports on the repository in the current directory. Run it inside the repository that your
+command targets.
+
+### Which repository the gate judges
+
+The hook judges the repository that the blocked command targets.
+[`scripts/gh_command_target.py`](../scripts/gh_command_target.py) reads it from the command.
+
+| In the command | Target |
+|---|---|
+| `--repo` or `-R`, a pull request URL, or a `gh api repos/<owner>/<name>/...` path | that repository |
+| a call that names none, with `GH_REPO` set in the hook's environment | the `GH_REPO` repository |
+| a call that names none, after a leading `cd <directory>` (or `Set-Location`) | the repository in that directory |
+| a call that names none, with no leading `cd` | the repository in the command's directory |
+
+The command's directory is the first of these that the harness sends: Antigravity `Cwd`, the first
+Antigravity workspace path, Claude Code `cwd`. Without one, it is the gate's own directory. A leading
+`cd` is joined to the next command by `&&`, `;` or a new line.
+
+The gate blocks the command, in `GITHUB` mode too, when it cannot read the target or when two targets
+differ. A leading `cd` into one repository with `--repo` for another counts as two targets. These
+forms block:
+
+- a shell variable or glob in a `cd` directory or a `--repo` value
+- an unquoted variable in a `gh` call, or any variable as the `gh pr merge` argument
+- a later directory change, `source`, `eval` or `iex`, or a background `&` after a leading `cd`
+- `GH_REPO`, `GH_HOST` or `GIT_DIR` set in the command, `gh repo set-default`, or a `git remote` change
+- a nested shell or wrapper that carries its own target, and any call run by `xargs` or `ssh`
+- a `gh api graphql` pull request mutation, or a repository on a host other than github.com
+- a hook payload that the gate cannot read
+
+Commit messages, `--title` and `--body` text, and text that `cat` or `echo` prints (without a pipe) do
+not count as targets. A script file or a shell function from your profile is invisible to the gate.
+With `--command` (OpenCode) on Windows, the gate reads PowerShell paths, so a `/c/...` path blocks.
+`GH_MINUTES_MODE` skips the target check.
+
 ### Wiring the hook (user level, once per machine)
 
 The gate reads the hook payload on stdin, so the same command serves every harness.

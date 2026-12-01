@@ -6,7 +6,8 @@ Antigravity (CLI and IDE) and OpenCode. Full reference: [docs/STANDING_ORDERS.md
 ## 1. Check GitHub minutes before any PR or CI action
 
 Run `python scripts/gh_minutes_gate.py --status` before `gh pr create`, `gh pr merge`,
-`gh workflow run` or `gh run watch`.
+`gh workflow run` or `gh run watch`. Run it inside the repository that the command targets. In the
+command itself, name that repository with a literal `cd <directory> &&` or `--repo owner/name`.
 
 - `GITHUB`: GitHub workflows are preferred. Open the PR and let Actions run.
 - `LOCAL`: minutes are exhausted or cannot be confirmed. Open no PR. Run the repo's local checks,
