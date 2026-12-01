@@ -271,7 +271,7 @@ def decide(command: str, cwd: Optional[str] = None, posix: bool = os.name != "nt
             raise gh_command_target.Unreadable("the hook payload is not readable")
         else:
             state, flow = target_state(command, cwd, posix)
-    except Exception as exc:  # A crash exits 1, which a harness reads as "allow".
+    except Exception as exc:  # A crash blocks (exit 2, fail closed) so a broken gate never silently allows.
         return 2, TARGET_GUIDANCE.format(reason=str(exc) or type(exc).__name__)
     if state["mode"] == "github":
         return 0, ""
