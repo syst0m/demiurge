@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.20.2] - 2026-12-01
+
+### Fixed
+
+- **Minutes gate:** the gate judges the repository that a blocked command targets: `--repo` or `-R`, a pull request URL, a `gh api repos/...` path, `GH_REPO`, or a leading `cd`. Before, it judged the session folder. It blocked a command run from a folder with no repository, and a public session folder allowed a command that targeted a private repository.
+- **Minutes gate:** hook mode takes the command directory from Antigravity `Cwd`, then the first workspace path, then Claude Code `cwd`.
+
+### Changed
+
+- **Minutes gate:** the gate blocks a PR or CI command when it cannot read the target or when two targets differ, in `GITHUB` mode too. Examples: a shell variable in a `cd` directory, a `gh api graphql` pull request mutation, a nested shell with its own target, and a broken hook payload. Use a literal `cd` path or `--repo owner/name`.
+- **Docs:** `docs/STANDING_ORDERS.md` says how the gate picks the repository and which forms it blocks. Standing order 1 says where to run `--status`.
+
+### Tests
+
+- `scripts/test_gh_minutes_gate.py` runs the gate against a `gh` stub that answers per repository and directory.
+
 ## [0.20.0] - 2026-11-28
 
 ### Changed
