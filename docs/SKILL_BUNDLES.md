@@ -31,7 +31,7 @@ python scripts/sync_bundles.py --profile ../agent-skills/profiles/global.json --
 
 The forwarder behaves as follows:
 
-- It finds `agent-skills` through `$DEMIURGE_AGENT_SKILLS`, then the sibling folder of the main checkout, then `C:/code/agent-skills`.
+- It finds `agent-skills` through `$DEMIURGE_AGENT_SKILLS`, then the `agent-skills` folder next to the main checkout. It searches no fixed path. A clone without that neighbour needs the variable.
 - It passes every argument through. A `--project` from the caller wins.
 - It returns the exit code of the canonical script: 0 clean, 1 drift or refused, 2 usage error.
 - Without an `agent-skills` checkout, a check prints a NOTE and exits 0, and `--apply` exits 2. Public CI takes the NOTE path, so it checks no bundle.
