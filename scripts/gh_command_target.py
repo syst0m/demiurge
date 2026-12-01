@@ -40,15 +40,17 @@ class Segment:
     sep: str = ""
     heredoc: str = ""
     piped: bool = False  # the operator before it was `|`
+    expands: bool = False  # an unquoted heredoc of it holds an expansion
 
 
 HEREDOC = re.compile(r"<<(-?)[ \t]*(['\"]?)\\?([\w.-]+)\2")
 EXPANDS = re.compile(r"[\w{?@*#$!]")
+BODY_EXPANDS = re.compile(r"\$[\w{(?@*#$!]|`")
 MAX_DEPTH = 20
 
 
-def _read_heredocs(text: str, i: int, pending: List[Tuple[Segment, str, bool]]) -> int:
-    for segment, delimiter, strip_tabs in pending:
+def _read_heredocs(text: str, i: int, pending: List[Tuple[Segment, str, bool, bool]]) -> int:
+    for segment, delimiter, strip_tabs, quoted in pending:
         while True:
             if i >= len(text):
                 raise Unreadable("a heredoc has no end line")
@@ -58,6 +60,8 @@ def _read_heredocs(text: str, i: int, pending: List[Tuple[Segment, str, bool]]) 
             if (line.lstrip("\t") if strip_tabs else line) == delimiter:
                 break
             segment.heredoc += line + "\n"
+            if not quoted and BODY_EXPANDS.search(line):
+                segment.expands = True
     pending.clear()
     return i
 
@@ -68,7 +72,7 @@ def _scan(text: str, i: int, posix: bool, out: List[Segment], depth: int) -> int
         raise Unreadable("command substitutions nest too deep")
     segment = Segment(nested=depth > 0)
     word: Optional[Word] = None
-    pending: List[Tuple[Segment, str, bool]] = []
+    pending: List[Tuple[Segment, str, bool, bool]] = []
     parens = 0
     size = len(text)
 
@@ -157,7 +161,8 @@ def _scan(text: str, i: int, posix: bool, out: List[Segment], depth: int) -> int
             found = HEREDOC.match(text, i)
             if not found:
                 raise Unreadable("a heredoc delimiter is not readable")
-            pending.append((segment, found[3], bool(found[1])))
+            quoted = bool(found[2]) or "\\" in found[0]
+            pending.append((segment, found[3], bool(found[1]), quoted))
             word = None
             i = found.end()
         elif not posix and two in ("@'", '@"') and text[i + 2:i + 3] == "\n":
@@ -210,7 +215,8 @@ PREFIXES = {"(", ")", "{", "}", "!", "if", "then", "elif", "else", "while", "unt
             "command", "builtin"}
 SHELLS = {"bash", "sh", "zsh", "dash", "ksh", "pwsh", "powershell", "cmd", "ssh", "wsl", "su"}
 # A shell flag whose next word is the script, so the shell does not read its script from a pipe.
-SCRIPT_FLAG = re.compile(r"-[a-z]*c|(?i:-command|/c)")
+SCRIPT_FLAG = re.compile(r"-[a-zA-Z]*c|(?i:-command|/c)")
+POWERSHELLS = {"pwsh", "powershell"}  # these also accept a short form of `-Command`
 ENV_SETTERS = {"export", "declare", "typeset", "readonly", "local", "set", "env", "setx", "set-item"}
 # Text that moves or names the target inside a command the gate does not follow, such as `bash -c`.
 MOVES = re.compile(r"(?<![\w-])(?i:cd|chdir|pushd|popd|sl|set-location|push-location)(?![\w-])"
@@ -242,6 +248,21 @@ def _command_start(words: List[Word]) -> int:
 def _name(word: Word) -> str:
     base = re.split(r"[\\/]", word.text.lstrip("`"))[-1].lower()
     return base[:-4] if base.endswith(".exe") else base
+
+
+def _builds_script(shell: str, args: List[Word]) -> bool:
+    """Whether the shell's script, after a script flag or in a here-string, holds an expansion."""
+    for i, word in enumerate(args):
+        if word.text.startswith("<<<"):
+            script = word if word.text != "<<<" else next(iter(args[i + 1:]), None)
+        elif SCRIPT_FLAG.fullmatch(word.text) \
+                or (shell in POWERSHELLS and len(word.text) > 1 and "-command".startswith(word.text.lower())):
+            script = next((w for w in args[i + 1:] if not w.text.startswith("-")), None)
+        else:
+            continue
+        if script and not script.literal:
+            return True
+    return False
 
 
 def _directory(word: Word, base: Optional[str], posix: bool) -> str:
@@ -376,6 +397,10 @@ def targets(command: str, base: Optional[str], posix: bool,
         is_data = name in ("cat", "echo", "printf") or (name == "git" and first[:1] in (["commit"], ["tag"]))
         if is_data and segment.sep != "|":
             continue
+        # A shell can sit behind a wrapper such as `timeout` or `env`.
+        shell = next((i for i in range(start, len(words)) if _name(words[i]) in SHELLS), None)
+        if shell is not None and (segment.expands or _builds_script(_name(words[shell]), words[shell + 1:])):
+            raise Unreadable(f"`{_name(words[shell])}` gets a script that holds a variable or substitution")
         if any(w.bare == w.text and w.text.lower() in DIR_COMMANDS for w in args):
             raise Unreadable("a directory change is not a leading `cd`")
         text = " ".join(w.text if name in SHELLS else w.plain for w in words) + "\n" + segment.heredoc
