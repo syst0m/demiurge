@@ -8,6 +8,9 @@ Modes:
 
 An undetermined state is LOCAL: failing open is how agents end up opening a PR that never runs.
 
+A blocked command is judged on the repository it targets (gh_command_target.py). A command whose
+target cannot be read, or that names two repositories, is blocked.
+
 Usage:
   gh_minutes_gate.py --status [--refresh] [--json]
   gh_minutes_gate.py --hook                  # hook JSON on stdin; exit 2 blocks (Claude Code, Antigravity)
@@ -30,6 +33,8 @@ import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+import gh_command_target
 
 CACHE_TTL_SECONDS = 15 * 60
 GH_TIMEOUT_SECONDS = 15
@@ -55,6 +60,13 @@ LOCAL_GUIDANCE = (
     "local release/deploy script.\n"
     "{repo_flow}"
     "Re-check with: python {script} --status --refresh. Override with GH_MINUTES_MODE=github|local."
+)
+
+TARGET_GUIDANCE = (
+    "The GitHub minutes gate cannot judge this command ({reason}). It fails closed.\n"
+    "Target one repository in a form the gate can read: start with `cd <literal directory> &&`, or pass\n"
+    "`--repo owner/name` to each gh call. Keep shell variables, nested shells and a later `cd` out of\n"
+    "that command."
 )
 
 
@@ -146,13 +158,25 @@ def run_evidence(repo: str, cwd: Optional[Path | str] = None) -> Optional[Tuple[
     return None
 
 
-def detect(refresh: bool = False, now: Optional[float] = None, cwd: Optional[Path | str] = None) -> Dict[str, str]:
-    now = time.time() if now is None else now
+def override() -> str:
+    """The GH_MINUTES_MODE value when it names a mode, else an empty string."""
     forced = os.environ.get("GH_MINUTES_MODE", "").strip().lower()
-    if forced in MODES:
-        return {"mode": forced, "reason": "GH_MINUTES_MODE override", "source": "env"}
-    info = run_gh(["repo", "view", "--json", "nameWithOwner,isPrivate"], cwd=cwd)
-    if not isinstance(info, dict) or "nameWithOwner" not in info:
+    return forced if forced in MODES else ""
+
+
+def repo_view(repo: Optional[str] = None, cwd: Optional[Path | str] = None) -> Optional[Dict[str, Any]]:
+    """gh's view of the named repository, or of the repository in `cwd`."""
+    info = run_gh(["repo", "view", *([repo] if repo else []), "--json", "nameWithOwner,isPrivate"], cwd=cwd)
+    return info if isinstance(info, dict) and "nameWithOwner" in info else None
+
+
+def detect(refresh: bool = False, now: Optional[float] = None, cwd: Optional[Path | str] = None,
+           info: Optional[Dict[str, Any]] = None) -> Dict[str, str]:
+    now = time.time() if now is None else now
+    if override():
+        return {"mode": override(), "reason": "GH_MINUTES_MODE override", "source": "env"}
+    info = info or repo_view(cwd=cwd)
+    if info is None:
         return {"mode": "local", "reason": "no GitHub repo or gh unavailable (fail closed)", "source": "default"}
     repo = info["nameWithOwner"]
     if not refresh:
@@ -204,14 +228,66 @@ def repo_flow(cwd: Optional[Path | str] = None) -> str:
     return "This repo's local flow (.agents/local-ci.json):\n" + "\n".join(lines) + "\n" if lines else ""
 
 
-def decide(command: str, cwd: Optional[Path | str] = None) -> Tuple[int, str]:
-    """Return (exit_code, message). Only blocked commands cost a detect() call."""
+def target_state(command: str, cwd: Optional[str], posix: bool) -> Tuple[Dict[str, str], str]:
+    """The state of the one repository the command targets, and that repository's local flow text."""
+    repos, directory, moved = gh_command_target.targets(command, cwd, posix, blocked_command)
+    in_directory = None in repos
+    found: Dict[str, Dict[str, Any]] = {}
+    for repo in dict.fromkeys(repos):
+        info = repo_view(repo, cwd=directory)
+        if info is None:
+            reason = f"{repo or directory or os.getcwd()}: no GitHub repo or gh unavailable (fail closed)"
+            return {"mode": "local", "reason": reason}, ""
+        found[info["nameWithOwner"].lower()] = info
+        if len(found) > 1:
+            break  # Each further lookup costs hook time, and a hook that times out allows the command.
+    # gh ignores the directory when a call names its repository. A `cd` into another one still disagrees.
+    if moved and not in_directory and len(found) == 1:
+        info = repo_view(cwd=directory)
+        if info:
+            found.setdefault(info["nameWithOwner"].lower(), info)
+    if len(found) > 1:
+        raise gh_command_target.Unreadable(f"the targets disagree: {', '.join(sorted(found))}")
+    info = next(iter(found.values()))
+    state = detect(cwd=directory, info=info)
+    state["reason"] = f"{info['nameWithOwner']}: {state['reason']}"
+    flow = repo_flow(cwd=directory) if state["mode"] == "local" and (moved or in_directory) else ""
+    return state, flow
+
+
+def decide(command: str, cwd: Optional[str] = None, posix: bool = os.name != "nt",
+           readable: bool = True) -> Tuple[int, str]:
+    """Return (exit_code, message). Only blocked commands cost a gh call.
+
+    `posix` says that a POSIX shell reads the command. `readable` is False for a broken hook payload.
+    """
     if not command or not blocked_command(command):
         return 0, ""
-    state = detect(cwd=cwd)
+    try:
+        if override():
+            state = detect()
+            flow = repo_flow(cwd=cwd) if state["mode"] == "local" else ""
+        elif not readable:
+            raise gh_command_target.Unreadable("the hook payload is not readable")
+        else:
+            state, flow = target_state(command, cwd, posix)
+    except Exception as exc:  # A crash exits 1, which a harness reads as "allow".
+        return 2, TARGET_GUIDANCE.format(reason=str(exc) or type(exc).__name__)
     if state["mode"] == "github":
         return 0, ""
-    return 2, LOCAL_GUIDANCE.format(reason=state["reason"], repo_flow=repo_flow(cwd=cwd), script=Path(__file__).resolve())
+    return 2, LOCAL_GUIDANCE.format(reason=state["reason"], repo_flow=flow, script=Path(__file__).resolve())
+
+
+def hook_context(payload: Dict[str, Any]) -> Tuple[Optional[str], bool]:
+    """(directory the command starts in, whether a POSIX shell reads it).
+
+    Antigravity sends the command's own `Cwd` and the workspace paths. Claude Code sends `cwd`.
+    """
+    args = (payload.get("toolCall") or {}).get("args")
+    own = args.get("Cwd") if isinstance(args, dict) else None
+    workspaces = payload.get("workspacePaths") or [None]
+    cwd = own or workspaces[0] or payload.get("cwd")
+    return cwd, payload.get("tool_name") == "Bash" or os.name != "nt"
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -228,7 +304,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 0
     command = args.command if args.command is not None else ""
     is_antigravity = False
-    cwd = None
+    context: Dict[str, Any] = {}
     if args.hook:
         try:
             if hasattr(sys.stdin, "buffer"):
@@ -240,13 +316,11 @@ def main(argv: Optional[List[str]] = None) -> int:
                 raise ValueError("hook payload is not a JSON object")
             is_antigravity = bool(payload.get("toolCall") or payload.get("conversationId"))
             command = command_from_hook(payload)
-            ws_paths = payload.get("workspacePaths") or []
-            if ws_paths:
-                cwd = ws_paths[0]
+            context["cwd"], context["posix"] = hook_context(payload)
         except ValueError:
             # Unreadable payload: check the raw text, so a changed hook format cannot switch the gate off.
-            command = raw
-    code, message = decide(command, cwd=cwd)
+            command, context = raw, {"readable": False}
+    code, message = decide(command, **context)
     if is_antigravity:
         if code != 0:
             print(json.dumps({"decision": "deny", "reason": message}))
