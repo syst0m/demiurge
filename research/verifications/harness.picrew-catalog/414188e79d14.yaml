@@ -1,0 +1,8 @@
+claim_id: harness.picrew-catalog
+claim_sha256: 414188e79d147c0ef7cec8ba4c6fcfff3e542824912e404ac886cf52dd510c75
+verdict: pass
+proposer: Buckminster
+verifier: Niccolo
+verifier_session_sha256: 87cdb9099240bc60c0c0bf9996b197e3d92566c30c15fabdc208f0b1d2485d03
+sources: []
+notes: Aggregator index surfaces claims but cannot support them; each referenced item must be traced to a primary source in subsequent sweeps.
