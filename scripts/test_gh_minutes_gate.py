@@ -427,6 +427,17 @@ class TargetRepoTest(unittest.TestCase):
             'pwsh -C "$x"', 'pwsh -Comm "$x"', 'cmd /c "$x"',
         )])
 
+    def test_a_shell_script_that_holds_an_expansion_blocks_with_pipefail(self):
+        hide = 'x=$(echo "gh pr create -R o/priv"); '
+        pipefail = "set -o pipefail\n"
+        self.assert_all(2, self.pub, [pipefail + hide + form for form in (
+            'bash -c "$x"', 'bash -lc "$x"', 'bash -Ec "$x"', 'bash -c -- "$x"',
+            'bash <<< "$x"', 'bash <<<"$x"', "bash <<EOF\n$x\nEOF", "sh <<-EOF\n\t$x\n\tEOF",
+            "bash <<EOF\n`cat script`\nEOF",
+            'timeout 5 bash -c "$x"', 'env sh -c "$x"', 'wsl -e bash -c "$x"',
+            'pwsh -C "$x"', 'pwsh -Comm "$x"', 'cmd /c "$x"',
+        )])
+
     def test_a_shell_script_with_no_expansion_does_not_block(self):
         self.assert_all(0, self.pub, [
             'bash -c \'echo "$HOME"\' > "$LOG" && gh pr create',

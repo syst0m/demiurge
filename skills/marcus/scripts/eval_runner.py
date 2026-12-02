@@ -60,6 +60,8 @@ TIMEOUT_SECONDS = 600   # a long-horizon agent task can legitimately take minute
 DEFAULT_ALPHA = 0.05
 SIGNIFICANCE_MIN_CASES = 20   # below this, G5 is directional and says so
 
+MIRROR_ROOT = r"C:\Users\User\Documents\code\ (a one-way mirror)"
+
 JUDGE_PROMPT = """You are grading one agent transcript against stated expectations.
 
 REQUEST:
@@ -539,8 +541,11 @@ def main() -> int:
             if aborted:
                 break
             query = case.get("query") or case.get("prompt", "")
-            prompt = query if args.baseline else (
-                f"Apply the following skill to the request that follows it.\n\n"
+            # Same root note in both arms, so pairing stays fair. The nested agent otherwise
+            # writes under C:\Users\User\Documents\code, which the user's deny rule blocks.
+            root_note = (f"Work only under C:\\code\\. Never write to {MIRROR_ROOT}.\n\n")
+            prompt = root_note + query if args.baseline else (
+                f"{root_note}Apply the following skill to the request that follows it.\n\n"
                 f"<skill>\n{body}\n</skill>\n\nRequest: {query}")
             attempts = []
             for attempt in range(args.k):
