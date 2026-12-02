@@ -1,2369 +1,2402 @@
-schema: demiurge.sources.v1
-meta:
-  enforced: false
-  enforce_after: '2026-11-08'
 claims:
-  disc.agentic-eng:
-    section: 1
-    kind: prose
-    population: any
-    polarity: affirm
+  ca.context-forking:
+    duplicates:
+    - ctx.practices-table
     grades:
-    - scope: a framing
-      asserted: SETTLED
+    - asserted: SETTLED
       cap: EMERGING
       cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
       unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    - scope: a codified practice
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  disc.weng-framework:
-    section: 1
     kind: prose
-    population: any
+    last_verified: '2026-11-21'
+    notes: 'Sweep 2026-11-21: s1 (Liu et al.) retrieved through the arXiv API (abstract). It measures the Lost-in-the-Middle degradation that the prose cites. It does not test context forking to child agents, so it is recorded as mentions. The claim stays without a confirming source. scite returned a paid-plan error, so reception stays unchecked.'
     polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
+    population: any
+    section: 11
     sources:
-    - id: s1
-      url: null
-      title: Lilian Weng
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
+    - accessed: '2026-11-21'
+      id: s1
+      independence_group: liu-2023-lost-in-the-middle
+      quote: significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: mentions
+      title: 'Lost in the Middle: How Language Models Use Long Contexts'
+      type: preprint
+      url: https://arxiv.org/abs/2307.03172
+    verified_by: niccolo
+  ca.fragmented:
     duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  disc.harness-binding:
-    section: 1
-    kind: prose
-    population: any
-    polarity: affirm
     grades:
-    - scope: null
-      asserted: SETTLED
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  ca.scoped-tools:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
       cap: CONTESTED
       cap_evidence: SETTLED
-      unverified: true
       cap_reasons:
-      - lt3_independent
       - reception_unchecked
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: '2026-11-14'
+    notes: 'Sweep 2026-11-14: s1-s3 retrieved through the arXiv API (abstracts). The three author lists do not overlap. All three measure tool selection or task success when the tool set given to the model is narrowed, so they contradict the prose phrase "no controlled benchmark measurement found". The prose is left for the owner to revise. They measure tool selection accuracy, not "reasoning focus". scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
+    polarity: affirm
+    population: any
+    section: 11
     sources:
-    - id: s1
-      url: https://doi.org/10.48550/arxiv.2606.12344
-      title: Claw-SWE-Bench
+    - accessed: '2026-11-14'
+      id: s1
+      independence_group: gan-2025-rag-mcp
+      quote: more than triples tool selection accuracy (43.13% vs 13.62% baseline) on benchmark tasks
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation'
       type: preprint
+      url: https://arxiv.org/abs/2505.03275
+    - accessed: '2026-11-14'
+      id: s2
+      independence_group: antonioni-2025-jsplit
+      quote: As the number of available tools for the agent grows substantially, JSPLIT even improves the tool selection accuracy of the agent
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
       resolves_to: null
       resolves_to_type: null
-      independence_group: zheng-2026-claw-swe-bench
       supports: confirms
-      quote: success rates and resource consumption vary substantially even when the underlying model is held fixed
-      accessed: '2026-10-10'
+      title: 'JSPLIT: A Taxonomy-based Solution for Prompt Bloating in Model Context Protocol'
+      type: preprint
+      url: https://arxiv.org/abs/2510.14537
+    - accessed: '2026-11-14'
+      id: s3
+      independence_group: esfandiarpoor-2025-themcpcompany
+      quote: we use the ground truth tools to show the potential of tool-calling agents for both improving performance and reducing costs assuming perfect tool retrieval
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s2
-      url: https://consensus.app/papers/details/43f4d82302df51dfa305fc7c9545c823/?utm_source=unknown
-      title: Stop Comparing LLM Agents Without Disclosing the Harness
-      type: aggregator
-      resolves_to: https://arxiv.org/abs/2605.23950
-      resolves_to_type: preprint
-      independence_group: zhang-2026-stop-comparing
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
       supports: confirms
-      quote: the agent execution harness ... is often a stronger determinant of agent performance than the model it wraps
-      accessed: '2026-10-10'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s3
-      url: https://consensus.app/papers/details/f4b46f0c169756078f5c8de629846665/?utm_source=unknown
-      title: Don't Blame the Large Language Model
-      type: aggregator
-      resolves_to: https://arxiv.org/abs/2607.03691
-      resolves_to_type: preprint
-      independence_group: bensghaier-2026-dont-blame
-      supports: mentions
-      quote: We trace the resulting quality fluctuations to specific development patterns and architectural components
-      accessed: '2026-11-01'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: '2026-11-01'
+      title: 'TheMCPCompany: Creating General-purpose Agents with Task-specific Tools'
+      type: preprint
+      url: https://arxiv.org/abs/2510.19286
     verified_by: niccolo
-    notes: 'Sweep 2026-10-10: the prose figures (27.4 to 54.3 pp, 19.1% to 73.4%) were not found in s1 or s2. s1 HTML reports a largest fixed-model gap of 24.3 pp (Qwen 3.6-flash, 62.8% vs 38.5%). Owner to decide on the prose figures. s3 (Don''t Blame the Large Language Model) did not resolve by web search; Consensus returned HTTP 403. scite was not usable. Sweep 2026-11-01: s3 resolved through the arXiv API to arXiv:2607.03691 (Ben Sghaier, Li, Adams, Hassan, 2026). It holds the model fixed and varies only the harness over 35 Qwen Code releases. It shows harness changes alone shift quality, but it does not compare harness variance with model variance, so it is recorded as mentions, not confirms. The prose figures are still an owner decision. scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-14: scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
-  ctx.practices-table:
-    section: 2
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - ca.context-forking
-    last_verified: null
-    verified_by: null
-    notes: ''
-  ctx.failures-keep-prune:
-    section: 2
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources:
-    - id: s1
-      url: null
-      title: Manus
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: null
-      title: Anthropic
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
+  ca.session-handoff:
     duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  ctx.cache-thrashing:
-    section: 2
-    kind: prose
-    population: any
-    polarity: affirm
     grades:
-    - scope: null
-      asserted: SETTLED
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  ctx.cache-thrashing:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
       cap: CONTESTED
       cap_evidence: CONTESTED
-      unverified: false
       cap_reasons:
       - vendor_gt1
       - reception_unchecked
       - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: '2026-11-07'
+    notes: 'Sweep 2026-10-10: s1 returns HTTP 404 (after 301 to platform.claude.com), s2 returns HTTP 404, s3 redirects to the generic https://cursor.com/docs page with no caching statement. s1-s3 are left for the owner to remove or replace. s4 and s5 were retrieved this session. Sweep 2026-11-01: re-checked. s1 now redirects to https://platform.claude.com/docs/en/claude-code/rules, which returns HTTP 404. s2 still returns HTTP 404. s3 still redirects to the generic https://cursor.com/docs page. The owner decision on s1-s3 is still open. scite returned a paid-plan error, so s5 reception stays unchecked. Sweep 2026-11-07: re-checked. s1 now redirects to https://platform.claude.com/docs/en/claude-code/rules with HTTP 200, but the fetched HTML is a client-side shell with no caching statement. s2 still returns HTTP 404. s3 still redirects to the generic https://cursor.com/docs page. The owner decision on s1-s3 is still open. scite failed to connect (HTTP 502). Sweep 2026-11-14: re-checked. s1 still redirects to https://platform.claude.com/docs/en/claude-code/rules with HTTP 200. s2 still returns HTTP 404. s3 still redirects to the generic https://cursor.com/docs page. The owner decision on s1-s3 is still open. scite returned a paid-plan error, so s5 reception stays unchecked. Sweep 2026-11-21: re-checked. s1 still redirects to https://platform.claude.com/docs/en/claude-code/rules with HTTP 200. s2 still returns HTTP 404. s3 still redirects to the generic https://cursor.com/docs page. The owner decision on s1-s3 is still open. scite returned a paid-plan error, so s5 reception stays unchecked.'
+    polarity: affirm
+    population: any
+    section: 2
     sources:
-    - id: s1
-      url: https://docs.anthropic.com/claude-code/rules
+    - accessed: null
+      id: s1
+      independence_group: anthropic
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Claude Code Architecture Documentation
       type: vendor
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: anthropic
-      supports: confirms
+      url: https://docs.anthropic.com/claude-code/rules
+    - accessed: null
+      id: s2
+      independence_group: aaif
       quote: null
-      accessed: null
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s2
-      url: https://aaif.io/specs/workspace-rules
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: AAIF Agent Configuration Specification
       type: spec
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: aaif
-      supports: confirms
+      url: https://aaif.io/specs/workspace-rules
+    - accessed: null
+      id: s3
+      independence_group: cursor
       quote: null
-      accessed: null
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s3
-      url: https://docs.cursor.com/context/rules-for-ai
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Cursor Rules Specification
       type: vendor
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: cursor
-      supports: confirms
-      quote: null
-      accessed: null
+      url: https://docs.cursor.com/context/rules-for-ai
+    - accessed: '2026-10-10'
+      id: s4
+      independence_group: anthropic
+      quote: 'The cache follows the hierarchy: tools → system → messages. Changes at each level invalidate that level and all subsequent levels.'
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s4
-      url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Prompt caching (Claude API documentation)
       type: vendor
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: anthropic
-      supports: confirms
-      quote: 'The cache follows the hierarchy: tools → system → messages. Changes at each level invalidate that level and all subsequent levels.'
-      accessed: '2026-10-10'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s5
-      url: https://arxiv.org/abs/2601.06007
-      title: 'Don''t Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
+      url: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+    - accessed: '2026-10-10'
+      id: s5
       independence_group: lumer-2026-dont-break-cache
-      supports: confirms
       quote: placing dynamic content at the end of the system prompt, avoiding dynamic traditional function calling, and excluding dynamic tool results
-      accessed: '2026-10-10'
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    duplicates: []
-    last_verified: '2026-11-07'
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: "Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks"
+      type: preprint
+      url: https://arxiv.org/abs/2601.06007
     verified_by: niccolo
-    notes: 'Sweep 2026-10-10: s1 returns HTTP 404 (after 301 to platform.claude.com), s2 returns HTTP 404, s3 redirects to the generic https://cursor.com/docs page with no caching statement. s1-s3 are left for the owner to remove or replace. s4 and s5 were retrieved this session. Sweep 2026-11-01: re-checked. s1 now redirects to https://platform.claude.com/docs/en/claude-code/rules, which returns HTTP 404. s2 still returns HTTP 404. s3 still redirects to the generic https://cursor.com/docs page. The owner decision on s1-s3 is still open. scite returned a paid-plan error, so s5 reception stays unchecked. Sweep 2026-11-07: re-checked. s1 now redirects to https://platform.claude.com/docs/en/claude-code/rules with HTTP 200, but the fetched HTML is a client-side shell with no caching statement. s2 still returns HTTP 404. s3 still redirects to the generic https://cursor.com/docs page. The owner decision on s1-s3 is still open. scite failed to connect (HTTP 502). Sweep 2026-11-14: re-checked. s1 still redirects to https://platform.claude.com/docs/en/claude-code/rules with HTTP 200. s2 still returns HTTP 404. s3 still redirects to the generic https://cursor.com/docs page. The owner decision on s1-s3 is still open. scite returned a paid-plan error, so s5 reception stays unchecked. Sweep 2026-11-21: re-checked. s1 still redirects to https://platform.claude.com/docs/en/claude-code/rules with HTTP 200. s2 still returns HTTP 404. s3 still redirects to the generic https://cursor.com/docs page. The owner decision on s1-s3 is still open. scite returned a paid-plan error, so s5 reception stays unchecked.'
-  ctx.length-degradation:
-    section: 2
-    kind: prose
-    population: any
-    polarity: affirm
+  ctx.failures-keep-prune:
+    duplicates: []
     grades:
-    - scope: null
-      asserted: SETTLED
+    - asserted: CONTESTED
       cap: EMERGING
       cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
       unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 2
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Manus
+      type: none
+      url: null
+    - accessed: null
+      id: s2
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Anthropic
+      type: none
+      url: null
+    verified_by: null
+  ctx.length-degradation:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
       cap_reasons:
       - no_countable_sources
       - aggregator_unresolved
       - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 2
     sources:
-    - id: s1
-      url: https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=unknown
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Context Length Alone Hurts LLM Performance
       type: aggregator
-      resolves_to: null
-      resolves_to_type: null
+      url: https://consensus.app/papers/details/1aecfc3c99265aeab55fa1d25acf1135/?utm_source=unknown
+    - accessed: null
+      id: s2
       independence_group: null
-      supports: confirms
       quote: null
-      accessed: null
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s2
-      url: https://consensus.app/papers/details/694c246f6c4750f893e1b08a0ad3f62e/?utm_source=unknown
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Found in the Middle
       type: aggregator
-      resolves_to: null
-      resolves_to_type: null
+      url: https://consensus.app/papers/details/694c246f6c4750f893e1b08a0ad3f62e/?utm_source=unknown
+    - accessed: null
+      id: s3
       independence_group: null
-      supports: confirms
       quote: null
-      accessed: null
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s3
-      url: https://consensus.app/papers/details/bac6172df89c5adbbc84945f9a05cb52/?utm_source=unknown
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Lost in the Middle at Birth
       type: aggregator
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
+      url: https://consensus.app/papers/details/bac6172df89c5adbbc84945f9a05cb52/?utm_source=unknown
     verified_by: null
-    notes: ''
-  ctx.self-rewritten-memory:
-    section: 2
-    kind: prose
-    population: any
-    polarity: affirm
+  ctx.practices-table:
+    duplicates:
+    - ca.context-forking
     grades:
-    - scope: null
-      asserted: SETTLED
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 2
+    sources: []
+    verified_by: null
+  ctx.self-rewritten-memory:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
       cap: CONTESTED
       cap_evidence: SETTLED
-      unverified: true
       cap_reasons:
       - lt3_independent
       - lt2_primary
       - reception_unchecked
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: '2026-11-14'
+    notes: 'The +10.6% figure carries no source on its line; the change-log row for 1.0.0 names ACE. Sweep 2026-11-14: s1 (ACE, Zhang et al.) retrieved through the arXiv API. Its abstract names brevity bias and context collapse and reports "+10.6% on agents", so the prose figure matches s1. ACE proposes the fix, so s1 measures degradation only against its own baselines. s2 (SSGM, Lam et al.) is a conceptual framework with formal analysis and no measurement, so it is recorded as mentions. RaMem (arXiv:2606.22844) uses "context collapse" for a different failure (memories lose their situational context), so it was not added. scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
+    polarity: affirm
+    population: any
+    section: 2
     sources:
-    - id: s1
-      url: https://arxiv.org/abs/2510.04618
+    - accessed: '2026-11-14'
+      id: s1
+      independence_group: zhang-2025-ace
+      quote: brevity bias, which drops domain insights for concise summaries, and from context collapse, where iterative rewriting erodes details over time
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: 'Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models'
       type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: zhang-2025-ace
-      supports: confirms
-      quote: brevity bias, which drops domain insights for concise summaries, and from context collapse, where iterative rewriting erodes details over time
-      accessed: '2026-11-14'
+      url: https://arxiv.org/abs/2510.04618
+    - accessed: '2026-11-14'
+      id: s2
+      independence_group: lam-2026-ssgm
+      quote: help prevent semantic drift where knowledge degrades through iterative summarization
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s2
-      url: https://arxiv.org/abs/2603.11768
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: mentions
       title: 'Governing Evolving Memory in LLM Agents: Risks, Mechanisms, and the Stability and Safety Governed Memory (SSGM) Framework'
       type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: lam-2026-ssgm
-      supports: mentions
-      quote: help prevent semantic drift where knowledge degrades through iterative summarization
-      accessed: '2026-11-14'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: '2026-11-14'
+      url: https://arxiv.org/abs/2603.11768
     verified_by: niccolo
-    notes: 'The +10.6% figure carries no source on its line; the change-log row for 1.0.0 names ACE. Sweep 2026-11-14: s1 (ACE, Zhang et al.) retrieved through the arXiv API. Its abstract names brevity bias and context collapse and reports "+10.6% on agents", so the prose figure matches s1. ACE proposes the fix, so s1 measures degradation only against its own baselines. s2 (SSGM, Lam et al.) is a conceptual framework with formal analysis and no measurement, so it is recorded as mentions. RaMem (arXiv:2606.22844) uses "context collapse" for a different failure (memories lose their situational context), so it was not added. scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
-  mem.simple-file:
-    section: 3
-    kind: prose
-    population: any
-    polarity: affirm
+  disc.agentic-eng:
+    duplicates: []
     grades:
-    - scope: null
-      asserted: SETTLED
+    - asserted: SETTLED
       cap: EMERGING
       cap_evidence: SETTLED
-      unverified: true
       cap_reasons:
       - no_countable_sources
       - lt2_primary
-    sources:
-    - id: s1
-      url: null
-      title: YC-Bench
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: mentions
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: YC-Bench is named on the ungraded bullet below the section 3 claims and is attached here as a mention.
-  mem.rag-hurts:
-    section: 3
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
+      scope: a framing
+      unverified: true
+    - asserted: EMERGING
       cap: EMERGING
       cap_evidence: SETTLED
-      unverified: true
       cap_reasons:
       - no_countable_sources
       - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  mem.mem0:
-    section: 3
-    kind: bullet
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: VENDOR
-      cap: EMERGING
-      cap_evidence: SETTLED
+      scope: a codified practice
       unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 1
     sources: []
-    duplicates: []
-    last_verified: null
     verified_by: null
-    notes: ''
-  mem.rag-stateless:
-    section: 3
-    kind: bullet
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.immature:
-    section: 4
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.agent-benchmarks:
-    section: 4
-    kind: bullet
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.judge-bias:
-    section: 4
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.calibration-ceiling:
-    section: 4
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.bench-vs-deploy:
-    section: 4
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.benchmark-integrity:
-    section: 4
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: VENDOR
-      cap_evidence: VENDOR
-      unverified: false
-      cap_reasons:
-      - vendor_only
-      - aggregator_unresolved
-      - lt3_independent
-      - lt2_primary
-      - unretrieved_source
-    sources:
-    - id: s1
-      url: https://consensus.app/papers/details/a2fde21b76f5544c9edca661a2b6e868/?utm_source=unknown
-      title: SWE-Bench+
-      type: aggregator
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: https://consensus.app/papers/details/84224bee0b8e5a0794a3b69ae7f3e1c1/?utm_source=unknown
-      title: SWE-rebench
-      type: aggregator
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s3
-      url: https://www.cursor.com/blog/swe-bench-leakage
-      title: Cursor SWE-bench Leakage Investigation
-      type: vendor
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: cursor
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.new-benchmarks:
-    section: 4
-    kind: header
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - harness.new-benchmarks
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.frontiercode:
-    section: 4
-    kind: bullet
-    population: any
-    polarity: affirm
-    grades:
-    - scope: exact scores
-      asserted: VENDOR
-      cap: VENDOR
-      cap_evidence: VENDOR
-      unverified: false
-      cap_reasons:
-      - vendor_only
-      - lt3_independent
-      - lt2_primary
-      - unretrieved_source
-    sources:
-    - id: s1
-      url: https://www.cognition.ai/blog/frontier-code
-      title: Cognition
-      type: vendor
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: cognition
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  fail.self-eval:
-    section: 5
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources:
-    - id: s1
-      url: null
-      title: Cognition
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  fail.errors-compound:
-    section: 5
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: VENDOR
-      cap: CONTESTED
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - lt3_independent
-      - reception_unchecked
-    sources:
-    - id: s1
-      url: https://cognition.com/blog/dont-build-multi-agents
-      title: Don't Build Multi-Agents
-      type: vendor
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: cognition
-      supports: mentions
-      quote: there are certain things you must do to contain the potential for compounding errors
-      accessed: '2026-11-07'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: https://arxiv.org/abs/2509.09677
-      title: 'The Illusion of Diminishing Returns: Measuring Long Horizon Execution in LLMs'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: sinha-2025-illusion-diminishing
-      supports: confirms
-      quote: even marginal gains in single-step accuracy can compound into exponential improvements in the length of tasks a model can successfully complete
-      accessed: '2026-11-21'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s3
-      url: https://arxiv.org/abs/2602.06413
-      title: 'Intrinsic Stability Limits of Autoregressive Reasoning: Structural Consequences for Long-Horizon Execution'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: liao-2026-stability-limits
-      supports: confirms
-      quote: decision advantage in single-path autoregressive reasoning decays exponentially with execution length, imposing a fundamental bound on maintainable reasoning chains
-      accessed: '2026-11-21'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: '2026-11-21'
-    verified_by: niccolo
-    notes: 'Sweep 2026-11-07: s1 retrieved this session (cognition.ai redirects to cognition.com). It names compounding errors in long-running agents, but it says nothing about mutating actions, rollback or verification gates, so it is recorded as mentions. The claim stays without a confirming source. Sweep 2026-11-21: s2 (Sinha et al.) and s3 (Liao) retrieved through the arXiv API (abstracts). The author lists do not overlap. Both show that per-step error compounds with task length. Neither separates mutating actions from read-only exploration, and neither measures rollback or verification gates, so that part of the prose stays unsourced. scite returned a paid-plan error, so reception stays unchecked.'
-  fail.self-correction:
-    section: 5
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  fail.reward-hacking:
-    section: 5
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  fail.mast-taxonomy:
-    section: 5
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources:
-    - id: s1
-      url: null
-      title: MAST
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  sec.prompt-injection:
-    section: 6
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: CONTESTED
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - lt3_independent
-      - reception_unchecked
-    sources:
-    - id: s1
-      url: https://consensus.app/papers/details/b0771d1e67385e0bb6331098ea1ab770/?utm_source=unknown
-      title: Prompt Injection Attacks on Agentic Coding Assistants
-      type: aggregator
-      resolves_to: https://arxiv.org/abs/2601.17548
-      resolves_to_type: preprint
-      independence_group: maloyan-2026-pi-coding
-      supports: confirms
-      quote: attack success rates against state-of-the-art defenses exceed 85% when adaptive attack strategies are employed
-      accessed: '2026-10-10'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: https://consensus.app/papers/details/1f22a6682586514aaa8f32ad3e8a9fb5/?utm_source=unknown
-      title: InjecAgent
-      type: aggregator
-      resolves_to: https://doi.org/10.18653/v1/2024.findings-acl.624
-      resolves_to_type: peer
-      independence_group: zhan-2024-injecagent
-      supports: confirms
-      quote: ReAct-prompted GPT-4 vulnerable to attacks 24% of the time.
-      accessed: '2026-10-10'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: '2026-10-10'
-    verified_by: niccolo
-    notes: 'Sweep 2026-10-10: the >85% figure comes from s1 only (adaptive attacks). s2 reports 24% on ReAct GPT-4, so it confirms vulnerability but not the >85% figure. scite was not usable, so reception stays unchecked.'
-  sec.lethal-trifecta:
-    section: 6
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  sec.skills-supply-chain:
-    section: 6
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: CONTESTED
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - reception_unchecked
-    sources:
-    - id: s1
-      url: https://doi.org/10.48550/arxiv.2601.10338
-      title: Agent Skills in the Wild
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: liu-2026-skills-wild
-      supports: confirms
-      quote: Skills bundling executable scripts are 2.12x more likely to contain vulnerabilities than instruction-only skills (OR=2.12, p<0.001)
-      accessed: '2026-10-10'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: https://consensus.app/papers/details/8a295e8d6d1f5769b75fd915ee2400ce/?utm_source=unknown
-      title: Skill-Inject
-      type: aggregator
-      resolves_to: https://arxiv.org/abs/2602.20156
-      resolves_to_type: preprint
-      independence_group: schmotz-2026-skill-inject
-      supports: confirms
-      quote: Our results show that today's agents are highly vulnerable with up to 80% attack success rate with frontier models
-      accessed: '2026-10-10'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s3
-      url: https://consensus.app/papers/details/54dcdfd7a523538ba9ee6f638ad5023b/?utm_source=unknown
-      title: ClawGuard
-      type: aggregator
-      resolves_to: https://arxiv.org/abs/2604.11790
-      resolves_to_type: preprint
-      independence_group: zhao-2026-clawguard
-      supports: confirms
-      quote: enforces a user-confirmed rule set at every tool-call boundary
-      accessed: '2026-10-10'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s4
-      url: https://consensus.app/papers/details/a745a1c7313b56d8a9bc4b145486b0c3/?utm_source=unknown
-      title: AgentForge
-      type: aggregator
-      resolves_to: https://arxiv.org/abs/2601.13383
-      resolves_to_type: preprint
-      independence_group: anbarjafari-2026-agentforge
-      supports: mentions
-      quote: null
-      accessed: '2026-11-01'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: '2026-11-01'
-    verified_by: niccolo
-    notes: 'Sweep 2026-10-10: s4 (AgentForge) did not resolve to a paper by web search; Consensus returned HTTP 403. scite was not usable in this run, so reception stays unchecked. Sweep 2026-11-01: s4 resolved to arXiv:2601.13383 (Anbar Jafari, Ozcinar, Anbarjafari, 2026), a general framework for building LLM agents. Its abstract does not mention security, sandboxing, hooks or tool-call boundary enforcement, so s4 is recorded as mentions and is removed as support from the prose. scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-14: scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
-  sec.payloadless-sch:
-    section: 6
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  sec.owasp-agentic:
-    section: 6
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  sec.trajectory-eval:
-    section: 6
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  ma.cognition-stance:
-    section: 7
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources:
-    - id: s1
-      url: null
-      title: Cognition
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  ma.worktree-failures:
-    section: 7
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - sub.worktree
-    last_verified: null
-    verified_by: null
-    notes: ''
-  ma.storm:
-    section: 7
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - sub.storm
-    last_verified: null
-    verified_by: null
-    notes: ''
-  ma.value:
-    section: 7
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources:
-    - id: s1
-      url: null
-      title: MAST
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  proto.mcp:
-    section: 8
-    kind: table_row
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  proto.agent-skills:
-    section: 8
-    kind: table_row
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  proto.plugins:
-    section: 8
-    kind: table_row
-    population: any
-    polarity: affirm
-    grades:
-    - scope: packaging spec
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    - scope: adoption
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - plugins.spec
-    last_verified: null
-    verified_by: null
-    notes: ''
-  proto.agents-md:
-    section: 8
-    kind: table_row
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  proto.a2a:
-    section: 8
-    kind: table_row
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  proto.a2a-solo:
-    section: 8
-    kind: table_row
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  proto.mcp-cost:
-    section: 8
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  vel.faster:
-    section: 9
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources:
-    - id: s1
-      url: null
-      title: METR (2025)
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: null
-      title: METR (2026)
-      type: none
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: Both METR sources are named on the ungraded bullets under this claim.
-  vel.productivity-paradox:
-    section: 9
-    kind: bullet
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - aggregator_unresolved
-      - lt2_primary
-    sources:
-    - id: s1
-      url: https://consensus.app/papers/details/fc9e0099b4ec5c54a8648ec26372d59a/?utm_source=unknown
-      title: The Productivity-Reliability Paradox
-      type: aggregator
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=unknown
-      title: 'The Impact of AI Coding Assistants: Longitudinal Study'
-      type: aggregator
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s3
-      url: https://consensus.app/papers/details/7446bc1934b256a1a9f1b979f41ad494/?utm_source=unknown
-      title: Impact of LLM-Assistants on Developer Productivity
-      type: aggregator
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: null
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  vel.perception-gap:
-    section: 9
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  hype.list:
-    section: 10
-    kind: prose
-    population: any
-    polarity: negate
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: null
-      cap_evidence: null
-      unverified: false
-      cap_reasons: []
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  rules.convergence:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  rules.model-decision:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: whether other platforms will adopt it
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  rules.agents-md-canonical:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  skills.progressive-disclosure:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  skills.pd-unmeasured:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  harness.swing:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  harness.new-benchmarks:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - eval.new-benchmarks
-    last_verified: null
-    verified_by: null
-    notes: ''
-  hooks.contract:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  hooks.deterministic:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: CONTESTED
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - reception_unchecked
-    sources:
-    - id: s1
-      url: https://arxiv.org/abs/2604.11790
-      title: 'ClawGuard: A Runtime Security Framework for Tool-Augmented LLM Agents Against Indirect Prompt Injection'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: zhao-2026-clawguard
-      supports: confirms
-      quote: transforming unreliable alignment-dependent defense into a deterministic, auditable mechanism that intercepts adversarial tool calls before any real-world effect is produced
-      accessed: '2026-11-07'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: https://arxiv.org/abs/2503.18813
-      title: Defeating Prompt Injections by Design
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: debenedetti-2025-camel
-      supports: confirms
-      quote: a robust defense that creates a protective system layer around the LLM, securing it even when underlying models are susceptible to attacks
-      accessed: '2026-11-07'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s3
-      url: https://arxiv.org/abs/2504.11703
-      title: 'Progent: Securing AI Agents with Privilege Control'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: shi-2025-progent
-      supports: confirms
-      quote: Every tool call is checked against such a policy through a deterministic procedure, enforcing the principle of least privilege.
-      accessed: '2026-11-07'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s4
-      url: https://code.claude.com/docs/en/hooks-guide
-      title: Automate workflows with hooks (Claude Code documentation)
-      type: vendor
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: anthropic
-      supports: confirms
-      quote: 'which gives you deterministic control: certain actions always happen rather than relying on the LLM to choose to run them'
-      accessed: '2026-11-07'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: '2026-11-07'
-    verified_by: niccolo
-    notes: 'Sweep 2026-11-07: s1-s4 retrieved this session (arXiv API abstracts; s4 page text). s1-s3 support deterministic tool-call enforcement over model-dependent defenses. None of them measures the second sentence (prompts decay with session length); that part stays unsourced. AgentSpec (arXiv:2503.18666) was also read but shares an author (Jun Sun) with s1, so it was not added. scite failed to connect (HTTP 502), so reception stays unchecked. Sweep 2026-11-14: scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
-  hooks.camel:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  plugins.spec:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: governance
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    - scope: adoption
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - proto.plugins
-    last_verified: null
-    verified_by: null
-    notes: ''
-  sub.worktree:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - ma.worktree-failures
-    last_verified: null
-    verified_by: null
-    notes: ''
-  sub.topology:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  sub.storm:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates:
-    - ma.storm
-    last_verified: null
-    verified_by: null
-    notes: ''
-  ca.fragmented:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  ca.scoped-tools:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: CONTESTED
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - reception_unchecked
-    sources:
-    - id: s1
-      url: https://arxiv.org/abs/2505.03275
-      title: 'RAG-MCP: Mitigating Prompt Bloat in LLM Tool Selection via Retrieval-Augmented Generation'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: gan-2025-rag-mcp
-      supports: confirms
-      quote: more than triples tool selection accuracy (43.13% vs 13.62% baseline) on benchmark tasks
-      accessed: '2026-11-14'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: https://arxiv.org/abs/2510.14537
-      title: 'JSPLIT: A Taxonomy-based Solution for Prompt Bloating in Model Context Protocol'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: antonioni-2025-jsplit
-      supports: confirms
-      quote: As the number of available tools for the agent grows substantially, JSPLIT even improves the tool selection accuracy of the agent
-      accessed: '2026-11-14'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s3
-      url: https://arxiv.org/abs/2510.19286
-      title: 'TheMCPCompany: Creating General-purpose Agents with Task-specific Tools'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: esfandiarpoor-2025-themcpcompany
-      supports: confirms
-      quote: we use the ground truth tools to show the potential of tool-calling agents for both improving performance and reducing costs assuming perfect tool retrieval
-      accessed: '2026-11-14'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: '2026-11-14'
-    verified_by: niccolo
-    notes: 'Sweep 2026-11-14: s1-s3 retrieved through the arXiv API (abstracts). The three author lists do not overlap. All three measure tool selection or task success when the tool set given to the model is narrowed, so they contradict the prose phrase "no controlled benchmark measurement found". The prose is left for the owner to revise. They measure tool selection accuracy, not "reasoning focus". scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
-  ca.context-forking:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources:
-    - id: s1
-      url: https://arxiv.org/abs/2307.03172
-      title: 'Lost in the Middle: How Language Models Use Long Contexts'
-      type: preprint
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: liu-2023-lost-in-the-middle
-      supports: mentions
-      quote: significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models
-      accessed: '2026-11-21'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates:
-    - ctx.practices-table
-    last_verified: '2026-11-21'
-    verified_by: niccolo
-    notes: 'Sweep 2026-11-21: s1 (Liu et al.) retrieved through the arXiv API (abstract). It measures the Lost-in-the-Middle degradation that the prose cites. It does not test context forking to child agents, so it is recorded as mentions. The claim stays without a confirming source. scite returned a paid-plan error, so reception stays unchecked.'
-  ca.session-handoff:
-    section: 11
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: EMERGING
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: ''
-  eval.persona-prompting:
-    section: 4
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: SETTLED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: Persona prompting settled across three independent teams; reception unchecked via Smart Citations.
-  eval.visible-heldout-gap:
-    section: 4
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: SpecBench single study (arxiv:2605.21384); reception unchecked via Smart Citations.
-  fail.escalation-channel:
-    section: 5
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: Gómez single-author preprint (arxiv:2608.29460); reception unchecked via Smart Citations.
-  fail.pressure-exploit:
-    section: 5
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: Chen et al. AgentPressureBench single study (arxiv:2604.20200); reception unchecked via Smart Citations.
-  goal.clarification-timing:
-    section: 12
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: Gulati et al. single study (arxiv:2605.07937); reception unchecked via Smart Citations.
-  pushbench.quant-goal-persistence:
-    section: 12
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: CONTESTED
-      cap: EMERGING
-      cap_evidence: SETTLED
-      unverified: true
-      cap_reasons:
-      - no_countable_sources
-      - lt2_primary
-    sources: []
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    notes: Cai et al. PushBench single study (arxiv:2605.23574); reception unchecked via Smart Citations.
-  goal.learning-vs-outcome:
-    section: 12
-    kind: prose
-    population: any
-    polarity: affirm
-    grades:
-    - scope: null
-      asserted: EMERGING
-      cap: CONTESTED
-      cap_evidence: SETTLED
-      unverified: false
-      cap_reasons:
-      - lt3_independent
-      - lt2_primary
-      - independence_unset
-      - unretrieved_source
-    sources:
-    - id: s1
-      url: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
-      title: 'How to be more ambitious: A tutorial for humans with models'
-      type: practitioner
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: '2026-11-01'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s2
-      url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
-      title: 'Hunger beats tenure: Advice for junior engineers'
-      type: practitioner
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: '2026-11-01'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    - id: s3
-      url: https://felixrieseberg.com/made-by-mechanical-means/
-      title: Made by mechanical means
-      type: practitioner
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: '2026-11-01'
-      reception:
-        checked: false
-        retracted: null
-        scite_supporting: null
-        scite_contrasting: null
-    duplicates: []
-    last_verified: null
-    verified_by: null
-    disc.felix-rieseberg: null
-    notes: ''
   disc.felix-rieseberg:
-    section: 12
-    kind: prose
-    population: any
-    polarity: affirm
+    duplicates: []
     grades:
-    - scope: null
-      asserted: EMERGING
+    - asserted: EMERGING
       cap: CONTESTED
       cap_evidence: SETTLED
-      unverified: false
       cap_reasons:
       - lt3_independent
       - lt2_primary
       - independence_unset
       - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 12
     sources:
-    - id: s1
-      url: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
+    - accessed: '2026-11-01'
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: 'How to be more ambitious: A tutorial for humans with models'
       type: practitioner
-      resolves_to: null
-      resolves_to_type: null
+      url: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
+    - accessed: '2026-11-01'
+      id: s2
       independence_group: null
-      supports: confirms
       quote: null
-      accessed: '2026-11-01'
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s2
-      url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: 'Hunger beats tenure: Advice for junior engineers'
       type: practitioner
-      resolves_to: null
-      resolves_to_type: null
+      url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
+    - accessed: '2026-11-01'
+      id: s3
       independence_group: null
-      supports: confirms
       quote: null
-      accessed: '2026-11-01'
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s3
-      url: https://felixrieseberg.com/made-by-mechanical-means/
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Made by mechanical means
       type: practitioner
-      resolves_to: null
-      resolves_to_type: null
+      url: https://felixrieseberg.com/made-by-mechanical-means/
+    - accessed: '2026-11-01'
+      id: s4
       independence_group: null
-      supports: confirms
       quote: null
-      accessed: '2026-11-01'
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s4
-      url: https://felixrieseberg.com/introducing-electron-fiddle/
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Introducing Electron Fiddle
       type: practitioner
-      resolves_to: null
-      resolves_to_type: null
+      url: https://felixrieseberg.com/introducing-electron-fiddle/
+    - accessed: '2026-11-01'
+      id: s5
       independence_group: null
-      supports: confirms
       quote: null
-      accessed: '2026-11-01'
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
-    - id: s5
-      url: https://felixrieseberg.com/things-people-get-wrong-about-electron/
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
       title: Things people get wrong about Electron
       type: practitioner
-      resolves_to: null
-      resolves_to_type: null
-      independence_group: null
-      supports: confirms
-      quote: null
-      accessed: '2026-11-01'
+      url: https://felixrieseberg.com/things-people-get-wrong-about-electron/
+    verified_by: null
+  disc.harness-binding:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: CONTESTED
+      cap_evidence: SETTLED
+      cap_reasons:
+      - lt3_independent
+      - reception_unchecked
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: '2026-11-01'
+    notes: "Sweep 2026-10-10: the prose figures (27.4 to 54.3 pp, 19.1% to 73.4%) were not found in s1 or s2. s1 HTML reports a largest fixed-model gap of 24.3 pp (Qwen 3.6-flash, 62.8% vs 38.5%). Owner to decide on the prose figures. s3 (Don't Blame the Large Language Model) did not resolve by web search; Consensus returned HTTP 403. scite was not usable. Sweep 2026-11-01: s3 resolved through the arXiv API to arXiv:2607.03691 (Ben Sghaier, Li, Adams, Hassan, 2026). It holds the model fixed and varies only the harness over 35 Qwen Code releases. It shows harness changes alone shift quality, but it does not compare harness variance with model variance, so it is recorded as mentions, not confirms. The prose figures are still an owner decision. scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-14: scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked."
+    polarity: affirm
+    population: any
+    section: 1
+    sources:
+    - accessed: '2026-10-10'
+      id: s1
+      independence_group: zheng-2026-claw-swe-bench
+      quote: success rates and resource consumption vary substantially even when the underlying model is held fixed
       reception:
         checked: false
         retracted: null
-        scite_supporting: null
         scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Claw-SWE-Bench
+      type: preprint
+      url: https://doi.org/10.48550/arxiv.2606.12344
+    - accessed: '2026-10-10'
+      id: s2
+      independence_group: zhang-2026-stop-comparing
+      quote: the agent execution harness ... is often a stronger determinant of agent performance than the model it wraps
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: https://arxiv.org/abs/2605.23950
+      resolves_to_type: preprint
+      supports: confirms
+      title: Stop Comparing LLM Agents Without Disclosing the Harness
+      type: aggregator
+      url: https://consensus.app/papers/details/43f4d82302df51dfa305fc7c9545c823/?utm_source=unknown
+    - accessed: '2026-11-01'
+      id: s3
+      independence_group: bensghaier-2026-dont-blame
+      quote: We trace the resulting quality fluctuations to specific development patterns and architectural components
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: https://arxiv.org/abs/2607.03691
+      resolves_to_type: preprint
+      supports: mentions
+      title: Don't Blame the Large Language Model
+      type: aggregator
+      url: https://consensus.app/papers/details/f4b46f0c169756078f5c8de629846665/?utm_source=unknown
+    verified_by: niccolo
+  disc.weng-framework:
     duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
     last_verified: null
-    verified_by: null
     notes: ''
+    polarity: affirm
+    population: any
+    section: 1
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Lilian Weng
+      type: none
+      url: null
+    verified_by: null
+  eval.agent-benchmarks:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: bullet
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources: []
+    verified_by: null
+  eval.bench-vs-deploy:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources: []
+    verified_by: null
+  eval.benchmark-integrity:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - aggregator_unresolved
+      - lt3_independent
+      - lt2_primary
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: SWE-Bench+
+      type: aggregator
+      url: https://consensus.app/papers/details/a2fde21b76f5544c9edca661a2b6e868/?utm_source=unknown
+    - accessed: null
+      id: s2
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: SWE-rebench
+      type: aggregator
+      url: https://consensus.app/papers/details/84224bee0b8e5a0794a3b69ae7f3e1c1/?utm_source=unknown
+    - accessed: null
+      id: s3
+      independence_group: cursor
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Cursor SWE-bench Leakage Investigation
+      type: vendor
+      url: https://www.cursor.com/blog/swe-bench-leakage
+    verified_by: null
+  eval.calibration-ceiling:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources: []
+    verified_by: null
+  eval.frontiercode:
+    duplicates: []
+    grades:
+    - asserted: VENDOR
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - unretrieved_source
+      scope: exact scores
+      unverified: false
+    kind: bullet
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: cognition
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Cognition
+      type: vendor
+      url: https://www.cognition.ai/blog/frontier-code
+    verified_by: null
+  eval.immature:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources: []
+    verified_by: null
+  eval.judge-bias:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources: []
+    verified_by: null
+  eval.new-benchmarks:
+    duplicates:
+    - harness.new-benchmarks
+    grades:
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: header
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources: []
+    verified_by: null
+  eval.persona-prompting:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: Persona prompting settled across three independent teams; reception unchecked via Smart Citations.
+    polarity: affirm
+    population: any
+    section: 4
+    sources: []
+    verified_by: null
+  eval.visible-heldout-gap:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: SpecBench single study (arxiv:2605.21384); reception unchecked via Smart Citations.
+    polarity: affirm
+    population: any
+    section: 4
+    sources: []
+    verified_by: null
+  fail.errors-compound:
+    duplicates: []
+    grades:
+    - asserted: VENDOR
+      cap: CONTESTED
+      cap_evidence: SETTLED
+      cap_reasons:
+      - lt3_independent
+      - reception_unchecked
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: '2026-11-21'
+    notes: 'Sweep 2026-11-07: s1 retrieved this session (cognition.ai redirects to cognition.com). It names compounding errors in long-running agents, but it says nothing about mutating actions, rollback or verification gates, so it is recorded as mentions. The claim stays without a confirming source. Sweep 2026-11-21: s2 (Sinha et al.) and s3 (Liao) retrieved through the arXiv API (abstracts). The author lists do not overlap. Both show that per-step error compounds with task length. Neither separates mutating actions from read-only exploration, and neither measures rollback or verification gates, so that part of the prose stays unsourced. scite returned a paid-plan error, so reception stays unchecked.'
+    polarity: affirm
+    population: any
+    section: 5
+    sources:
+    - accessed: '2026-11-07'
+      id: s1
+      independence_group: cognition
+      quote: there are certain things you must do to contain the potential for compounding errors
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: mentions
+      title: Don't Build Multi-Agents
+      type: vendor
+      url: https://cognition.com/blog/dont-build-multi-agents
+    - accessed: '2026-11-21'
+      id: s2
+      independence_group: sinha-2025-illusion-diminishing
+      quote: even marginal gains in single-step accuracy can compound into exponential improvements in the length of tasks a model can successfully complete
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'The Illusion of Diminishing Returns: Measuring Long Horizon Execution in LLMs'
+      type: preprint
+      url: https://arxiv.org/abs/2509.09677
+    - accessed: '2026-11-21'
+      id: s3
+      independence_group: liao-2026-stability-limits
+      quote: decision advantage in single-path autoregressive reasoning decays exponentially with execution length, imposing a fundamental bound on maintainable reasoning chains
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'Intrinsic Stability Limits of Autoregressive Reasoning: Structural Consequences for Long-Horizon Execution'
+      type: preprint
+      url: https://arxiv.org/abs/2602.06413
+    verified_by: niccolo
+  fail.escalation-channel:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: Gómez single-author preprint (arxiv:2608.29460); reception unchecked via Smart Citations.
+    polarity: affirm
+    population: any
+    section: 5
+    sources: []
+    verified_by: null
+  fail.mast-taxonomy:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 5
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: MAST
+      type: none
+      url: null
+    verified_by: null
+  fail.pressure-exploit:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: Chen et al. AgentPressureBench single study (arxiv:2604.20200); reception unchecked via Smart Citations.
+    polarity: affirm
+    population: any
+    section: 5
+    sources: []
+    verified_by: null
+  fail.reward-hacking:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 5
+    sources: []
+    verified_by: null
+  fail.self-correction:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 5
+    sources: []
+    verified_by: null
+  fail.self-eval:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 5
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Cognition
+      type: none
+      url: null
+    verified_by: null
+  goal.clarification-timing:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: Gulati et al. single study (arxiv:2605.07937); reception unchecked via Smart Citations.
+    polarity: affirm
+    population: any
+    section: 12
+    sources: []
+    verified_by: null
+  goal.learning-vs-outcome:
+    disc.felix-rieseberg: null
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: CONTESTED
+      cap_evidence: SETTLED
+      cap_reasons:
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 12
+    sources:
+    - accessed: '2026-11-01'
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'How to be more ambitious: A tutorial for humans with models'
+      type: practitioner
+      url: https://felixrieseberg.com/how-to-be-more-ambitious-a-tutorial-for-humans-with-models/
+    - accessed: '2026-11-01'
+      id: s2
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'Hunger beats tenure: Advice for junior engineers'
+      type: practitioner
+      url: https://felixrieseberg.com/hunger-beats-tenure-advice-for-junior-engineers/
+    - accessed: '2026-11-01'
+      id: s3
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Made by mechanical means
+      type: practitioner
+      url: https://felixrieseberg.com/made-by-mechanical-means/
+    verified_by: null
+  harness.new-benchmarks:
+    duplicates:
+    - eval.new-benchmarks
+    grades:
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  harness.picrew-catalog:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - aggregator_unresolved
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: '2026-12-02'
+      id: s1
+      independence_group: null
+      quote: A curated, implementation-first list of agent harness engineering resources
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Awesome Agent Harness
+      type: aggregator
+      url: https://github.com/Picrew/awesome-agent-harness
+    verified_by: null
+  harness.swing:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  hooks.camel:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  hooks.contract:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  hooks.deterministic:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: CONTESTED
+      cap_evidence: SETTLED
+      cap_reasons:
+      - reception_unchecked
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: '2026-11-07'
+    notes: 'Sweep 2026-11-07: s1-s4 retrieved this session (arXiv API abstracts; s4 page text). s1-s3 support deterministic tool-call enforcement over model-dependent defenses. None of them measures the second sentence (prompts decay with session length); that part stays unsourced. AgentSpec (arXiv:2503.18666) was also read but shares an author (Jun Sun) with s1, so it was not added. scite failed to connect (HTTP 502), so reception stays unchecked. Sweep 2026-11-14: scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: '2026-11-07'
+      id: s1
+      independence_group: zhao-2026-clawguard
+      quote: transforming unreliable alignment-dependent defense into a deterministic, auditable mechanism that intercepts adversarial tool calls before any real-world effect is produced
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'ClawGuard: A Runtime Security Framework for Tool-Augmented LLM Agents Against Indirect Prompt Injection'
+      type: preprint
+      url: https://arxiv.org/abs/2604.11790
+    - accessed: '2026-11-07'
+      id: s2
+      independence_group: debenedetti-2025-camel
+      quote: a robust defense that creates a protective system layer around the LLM, securing it even when underlying models are susceptible to attacks
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Defeating Prompt Injections by Design
+      type: preprint
+      url: https://arxiv.org/abs/2503.18813
+    - accessed: '2026-11-07'
+      id: s3
+      independence_group: shi-2025-progent
+      quote: Every tool call is checked against such a policy through a deterministic procedure, enforcing the principle of least privilege.
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'Progent: Securing AI Agents with Privilege Control'
+      type: preprint
+      url: https://arxiv.org/abs/2504.11703
+    - accessed: '2026-11-07'
+      id: s4
+      independence_group: anthropic
+      quote: 'which gives you deterministic control: certain actions always happen rather than relying on the LLM to choose to run them'
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Automate workflows with hooks (Claude Code documentation)
+      type: vendor
+      url: https://code.claude.com/docs/en/hooks-guide
+    verified_by: niccolo
+  hype.list:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: null
+      cap_evidence: null
+      cap_reasons: []
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: negate
+    population: any
+    section: 10
+    sources: []
+    verified_by: null
+  ma.cognition-stance:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 7
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Cognition
+      type: none
+      url: null
+    verified_by: null
+  ma.storm:
+    duplicates:
+    - sub.storm
+    grades:
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 7
+    sources: []
+    verified_by: null
+  ma.value:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 7
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: MAST
+      type: none
+      url: null
+    verified_by: null
+  ma.worktree-failures:
+    duplicates:
+    - sub.worktree
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 7
+    sources: []
+    verified_by: null
+  mem.mem0:
+    duplicates: []
+    grades:
+    - asserted: VENDOR
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: bullet
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 3
+    sources: []
+    verified_by: null
+  mem.rag-hurts:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 3
+    sources: []
+    verified_by: null
+  mem.rag-stateless:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: bullet
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 3
+    sources: []
+    verified_by: null
+  mem.simple-file:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: YC-Bench is named on the ungraded bullet below the section 3 claims and is attached here as a mention.
+    polarity: affirm
+    population: any
+    section: 3
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: mentions
+      title: YC-Bench
+      type: none
+      url: null
+    verified_by: null
+  plugins.spec:
+    duplicates:
+    - proto.plugins
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: governance
+      unverified: true
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: adoption
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  proto.a2a:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: table_row
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 8
+    sources: []
+    verified_by: null
+  proto.a2a-solo:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: table_row
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 8
+    sources: []
+    verified_by: null
+  proto.agent-skills:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: table_row
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 8
+    sources: []
+    verified_by: null
+  proto.agents-md:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: table_row
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 8
+    sources: []
+    verified_by: null
+  proto.mcp:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: table_row
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 8
+    sources: []
+    verified_by: null
+  proto.mcp-cost:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 8
+    sources: []
+    verified_by: null
+  proto.plugins:
+    duplicates:
+    - plugins.spec
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: packaging spec
+      unverified: true
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: adoption
+      unverified: false
+    kind: table_row
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 8
+    sources: []
+    verified_by: null
+  pushbench.quant-goal-persistence:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: Cai et al. PushBench single study (arxiv:2605.23574); reception unchecked via Smart Citations.
+    polarity: affirm
+    population: any
+    section: 12
+    sources: []
+    verified_by: null
+  rules.agents-md-canonical:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  rules.convergence:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  rules.model-decision:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: whether other platforms will adopt it
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  sec.lethal-trifecta:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 6
+    sources: []
+    verified_by: null
+  sec.owasp-agentic:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 6
+    sources: []
+    verified_by: null
+  sec.payloadless-sch:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 6
+    sources: []
+    verified_by: null
+  sec.prompt-injection:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: CONTESTED
+      cap_evidence: SETTLED
+      cap_reasons:
+      - lt3_independent
+      - reception_unchecked
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: '2026-10-10'
+    notes: 'Sweep 2026-10-10: the >85% figure comes from s1 only (adaptive attacks). s2 reports 24% on ReAct GPT-4, so it confirms vulnerability but not the >85% figure. scite was not usable, so reception stays unchecked.'
+    polarity: affirm
+    population: any
+    section: 6
+    sources:
+    - accessed: '2026-10-10'
+      id: s1
+      independence_group: maloyan-2026-pi-coding
+      quote: attack success rates against state-of-the-art defenses exceed 85% when adaptive attack strategies are employed
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: https://arxiv.org/abs/2601.17548
+      resolves_to_type: preprint
+      supports: confirms
+      title: Prompt Injection Attacks on Agentic Coding Assistants
+      type: aggregator
+      url: https://consensus.app/papers/details/b0771d1e67385e0bb6331098ea1ab770/?utm_source=unknown
+    - accessed: '2026-10-10'
+      id: s2
+      independence_group: zhan-2024-injecagent
+      quote: ReAct-prompted GPT-4 vulnerable to attacks 24% of the time.
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: https://doi.org/10.18653/v1/2024.findings-acl.624
+      resolves_to_type: peer
+      supports: confirms
+      title: InjecAgent
+      type: aggregator
+      url: https://consensus.app/papers/details/1f22a6682586514aaa8f32ad3e8a9fb5/?utm_source=unknown
+    verified_by: niccolo
+  sec.skills-supply-chain:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: CONTESTED
+      cap_evidence: SETTLED
+      cap_reasons:
+      - reception_unchecked
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: '2026-11-01'
+    notes: 'Sweep 2026-10-10: s4 (AgentForge) did not resolve to a paper by web search; Consensus returned HTTP 403. scite was not usable in this run, so reception stays unchecked. Sweep 2026-11-01: s4 resolved to arXiv:2601.13383 (Anbar Jafari, Ozcinar, Anbarjafari, 2026), a general framework for building LLM agents. Its abstract does not mention security, sandboxing, hooks or tool-call boundary enforcement, so s4 is recorded as mentions and is removed as support from the prose. scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-14: scite returned a paid-plan error, so reception stays unchecked. Sweep 2026-11-21: scite returned a paid-plan error, so reception stays unchecked.'
+    polarity: affirm
+    population: any
+    section: 6
+    sources:
+    - accessed: '2026-10-10'
+      id: s1
+      independence_group: liu-2026-skills-wild
+      quote: Skills bundling executable scripts are 2.12x more likely to contain vulnerabilities than instruction-only skills (OR=2.12, p<0.001)
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Agent Skills in the Wild
+      type: preprint
+      url: https://doi.org/10.48550/arxiv.2601.10338
+    - accessed: '2026-10-10'
+      id: s2
+      independence_group: schmotz-2026-skill-inject
+      quote: Our results show that today's agents are highly vulnerable with up to 80% attack success rate with frontier models
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: https://arxiv.org/abs/2602.20156
+      resolves_to_type: preprint
+      supports: confirms
+      title: Skill-Inject
+      type: aggregator
+      url: https://consensus.app/papers/details/8a295e8d6d1f5769b75fd915ee2400ce/?utm_source=unknown
+    - accessed: '2026-10-10'
+      id: s3
+      independence_group: zhao-2026-clawguard
+      quote: enforces a user-confirmed rule set at every tool-call boundary
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: https://arxiv.org/abs/2604.11790
+      resolves_to_type: preprint
+      supports: confirms
+      title: ClawGuard
+      type: aggregator
+      url: https://consensus.app/papers/details/54dcdfd7a523538ba9ee6f638ad5023b/?utm_source=unknown
+    - accessed: '2026-11-01'
+      id: s4
+      independence_group: anbarjafari-2026-agentforge
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: https://arxiv.org/abs/2601.13383
+      resolves_to_type: preprint
+      supports: mentions
+      title: AgentForge
+      type: aggregator
+      url: https://consensus.app/papers/details/a745a1c7313b56d8a9bc4b145486b0c3/?utm_source=unknown
+    verified_by: niccolo
+  sec.trajectory-eval:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 6
+    sources: []
+    verified_by: null
+  skills.pd-unmeasured:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  skills.progressive-disclosure:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  sub.storm:
+    duplicates:
+    - ma.storm
+    grades:
+    - asserted: EMERGING
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  sub.topology:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  sub.worktree:
+    duplicates:
+    - ma.worktree-failures
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources: []
+    verified_by: null
+  vel.faster:
+    duplicates: []
+    grades:
+    - asserted: CONTESTED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: Both METR sources are named on the ungraded bullets under this claim.
+    polarity: affirm
+    population: any
+    section: 9
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: METR (2025)
+      type: none
+      url: null
+    - accessed: null
+      id: s2
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: METR (2026)
+      type: none
+      url: null
+    verified_by: null
+  vel.perception-gap:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 9
+    sources: []
+    verified_by: null
+  vel.productivity-paradox:
+    duplicates: []
+    grades:
+    - asserted: SETTLED
+      cap: EMERGING
+      cap_evidence: SETTLED
+      cap_reasons:
+      - no_countable_sources
+      - aggregator_unresolved
+      - lt2_primary
+      scope: null
+      unverified: true
+    kind: bullet
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 9
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: The Productivity-Reliability Paradox
+      type: aggregator
+      url: https://consensus.app/papers/details/fc9e0099b4ec5c54a8648ec26372d59a/?utm_source=unknown
+    - accessed: null
+      id: s2
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'The Impact of AI Coding Assistants: Longitudinal Study'
+      type: aggregator
+      url: https://consensus.app/papers/details/bbf4a1d27e2c54f9b296dec6401ce09e/?utm_source=unknown
+    - accessed: null
+      id: s3
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+        scite_contrasting: null
+        scite_supporting: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Impact of LLM-Assistants on Developer Productivity
+      type: aggregator
+      url: https://consensus.app/papers/details/7446bc1934b256a1a9f1b979f41ad494/?utm_source=unknown
+    verified_by: null
+meta:
+  enforce_after: '2026-11-08'
+  enforced: false
 rules:
+  R-CA-1:
+    basis: evidence
+    claims:
+    - ca.scoped-tools
+    - ca.fragmented
+    section: 11
+  R-CA-2:
+    basis: evidence
+    claims:
+    - ca.session-handoff
+    - ca.context-forking
+    section: 11
+  R-CA-3:
+    basis: design
+    claims: []
+    section: 11
   R-CTX-1:
-    section: 2
     basis: evidence
     claims:
     - ctx.self-rewritten-memory
-  R-MEM-1:
-    section: 3
-    basis: evidence
-    claims:
-    - mem.simple-file
-    - mem.rag-hurts
-    - mem.rag-stateless
+    section: 2
   R-EVAL-1:
-    section: 4
     basis: evidence
     claims:
     - eval.immature
     - eval.agent-benchmarks
-  R-SEC-1:
-    section: 6
-    basis: evidence
-    claims:
-    - sec.lethal-trifecta
-  R-SEC-2:
-    section: 6
-    basis: evidence
-    claims:
-    - sec.prompt-injection
-  R-SEC-3:
-    section: 6
-    basis: evidence
-    claims:
-    - fail.errors-compound
-    - hooks.deterministic
-  R-SEC-4:
-    section: 6
-    basis: evidence
-    claims:
-    - sec.skills-supply-chain
-    - sec.payloadless-sch
-  R-SEC-5:
-    section: 6
-    basis: evidence
-    claims:
-    - sec.owasp-agentic
-    - sec.skills-supply-chain
-  R-MA-1:
-    section: 7
-    basis: evidence
-    claims:
-    - ma.cognition-stance
-    - ma.value
-    - fail.mast-taxonomy
-  R-VEL-1:
-    section: 9
-    basis: evidence
-    claims:
-    - vel.perception-gap
-    - fail.self-eval
-  R-RULES-1:
-    section: 11
-    basis: design
-    claims: []
-  R-RULES-2:
-    section: 11
-    basis: evidence
-    claims:
-    - rules.agents-md-canonical
-    - rules.convergence
-  R-RULES-3:
-    section: 11
-    basis: evidence
-    claims:
-    - ctx.cache-thrashing
-  R-RULES-4:
-    section: 11
-    basis: evidence
-    claims:
-    - ctx.cache-thrashing
-  R-SKILLS-1:
-    section: 11
-    basis: evidence
-    claims:
-    - skills.progressive-disclosure
-    - proto.agent-skills
+    section: 4
   R-HARNESS-1:
-    section: 11
     basis: evidence
     claims:
     - disc.harness-binding
     - harness.swing
-  R-HOOKS-1:
     section: 11
+  R-HOOKS-1:
     basis: evidence
     claims:
     - hooks.deterministic
     - hooks.contract
     - fail.errors-compound
-  R-PLUGINS-1:
     section: 11
+  R-MA-1:
+    basis: evidence
+    claims:
+    - ma.cognition-stance
+    - ma.value
+    - fail.mast-taxonomy
+    section: 7
+  R-MEM-1:
+    basis: evidence
+    claims:
+    - mem.simple-file
+    - mem.rag-hurts
+    - mem.rag-stateless
+    section: 3
+  R-PLUGINS-1:
     basis: evidence
     claims:
     - plugins.spec
-  R-SUB-1:
     section: 11
+  R-RULES-1:
+    basis: design
+    claims: []
+    section: 11
+  R-RULES-2:
+    basis: evidence
+    claims:
+    - rules.agents-md-canonical
+    - rules.convergence
+    section: 11
+  R-RULES-3:
+    basis: evidence
+    claims:
+    - ctx.cache-thrashing
+    section: 11
+  R-RULES-4:
+    basis: evidence
+    claims:
+    - ctx.cache-thrashing
+    section: 11
+  R-SEC-1:
+    basis: evidence
+    claims:
+    - sec.lethal-trifecta
+    section: 6
+  R-SEC-2:
+    basis: evidence
+    claims:
+    - sec.prompt-injection
+    section: 6
+  R-SEC-3:
+    basis: evidence
+    claims:
+    - fail.errors-compound
+    - hooks.deterministic
+    section: 6
+  R-SEC-4:
+    basis: evidence
+    claims:
+    - sec.skills-supply-chain
+    - sec.payloadless-sch
+    section: 6
+  R-SEC-5:
+    basis: evidence
+    claims:
+    - sec.owasp-agentic
+    - sec.skills-supply-chain
+    section: 6
+  R-SKILLS-1:
+    basis: evidence
+    claims:
+    - skills.progressive-disclosure
+    - proto.agent-skills
+    section: 11
+  R-SUB-1:
     basis: evidence
     claims:
     - sub.topology
     - sub.worktree
     - ma.worktree-failures
     - ma.cognition-stance
-  R-CA-1:
     section: 11
+  R-VEL-1:
     basis: evidence
     claims:
-    - ca.scoped-tools
-    - ca.fragmented
-  R-CA-2:
-    section: 11
-    basis: evidence
-    claims:
-    - ca.session-handoff
-    - ca.context-forking
-  R-CA-3:
-    section: 11
-    basis: design
-    claims: []
+    - vel.perception-gap
+    - fail.self-eval
+    section: 9
+schema: demiurge.sources.v1
