@@ -317,6 +317,9 @@ def run(command_template: str, prompt: str, settings: Path | None = None,
         command_template = command_template.replace("{settings}", str(settings))
     command = [part.replace("{prompt}", prompt)
                for part in shlex.split(command_template, posix=False)]
+    # Resolve the executable now, from the caller's PATH. A relative PATH entry would otherwise
+    # resolve against the stage dir (cwd) and report "runner not found" on Windows.
+    command[0] = shutil.which(command[0]) or command[0]
     try:
         # stdin closed explicitly: the nested CLI waits on stdin for a few seconds
         # otherwise, which across a few hundred calls is dead time, and can hang.
@@ -326,8 +329,9 @@ def run(command_template: str, prompt: str, settings: Path | None = None,
                                 encoding="utf-8", errors="replace",
                                 stdin=subprocess.DEVNULL, cwd=cwd,
                                 timeout=TIMEOUT_SECONDS, check=False)
-    except FileNotFoundError:
-        return f"[runner not found: {command[0]}]", False
+    except FileNotFoundError as exc:
+        # A missing cwd raises the same error as a missing runner; show the real reason.
+        return f"[runner not found: {command[0]}: {exc}]", False
     except subprocess.TimeoutExpired:
         return f"[timed out after {TIMEOUT_SECONDS}s]", False
     output = (result.stdout or "") + (("\n[stderr] " + result.stderr) if result.stderr else "")
@@ -447,14 +451,19 @@ def main() -> int:
     # (hermes chat), so G1/G5 run with whatever free providers (Nvidia NIM,
     # OpenRouter, Google AI Studio, NOUS) the user has configured; -m/--provider
     # override them. The {prompt} placeholder is replaced per call by run()/judge().
+    def model_flag(command: str, model: str) -> str:
+        # The Claude Code CLI takes --model; Hermes takes -m. Passing -m to claude fails.
+        exe = Path(command.split()[0].strip('"')).name.lower()
+        return f" --model {model}" if exe in ("claude", "claude.exe") else f" -m {model}"
+
     run_command = args.runner
     if args.runner_model:
-        run_command += f" -m {args.runner_model}"
+        run_command += model_flag(run_command, args.runner_model)
     if args.runner_provider:
         run_command += f" --provider {args.runner_provider}"
     judge_command = args.judge
     if args.judge_model:
-        judge_command += f" -m {args.judge_model}"
+        judge_command += model_flag(judge_command, args.judge_model)
     if args.judge_provider:
         judge_command += f" --provider {args.judge_provider}"
     total_calls = len(cases) * args.k * 2  # each attempt plus its judge call

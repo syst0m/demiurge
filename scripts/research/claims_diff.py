@@ -119,7 +119,7 @@ def load_state(repo: Path, ref: str, research_rel: str, sources_rel: str) -> Led
     research_text = read_at(repo, ref, research_rel) or ""
     sources: Dict[str, Any] = {}
     if sources_text is not None:
-        loaded = rl.yaml.safe_load(sources_text)
+        loaded = rl.yaml_load(sources_text)
         if not isinstance(loaded, dict):
             raise DiffError(f"{ref}:{sources_rel}: top level is not a mapping")
         sources = loaded

@@ -30,13 +30,22 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, List, Optional
 
 try:
-    import yaml
+    import ruamel.yaml as yaml
+    _IS_RUAMEL = True
 except ImportError:
-    print("ERROR: PyYAML required: python -m pip install -r requirements-dev.txt", file=sys.stderr)
-    sys.exit(2)
+    import yaml
+    _IS_RUAMEL = False
+
+
+def yaml_load(text: str) -> Any:
+    """Load YAML under either PyYAML or ruamel.yaml (which removed safe_load)."""
+    if _IS_RUAMEL:
+        return yaml.YAML(typ="safe", pure=True).load(text)
+    return yaml.safe_load(text)
+
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 PIN_GLOB = "skills/*/references/*/UPSTREAM.yaml"
@@ -51,7 +60,7 @@ def discover(root: Path = REPO_ROOT) -> List[Path]:
 
 
 def load_pin(pin_path: Path) -> dict:
-    pin = yaml.safe_load(pin_path.read_text(encoding="utf-8"))
+    pin = yaml_load(pin_path.read_text(encoding="utf-8"))
     for key in ("repo", "commit", "files"):
         if not pin.get(key):
             raise ValueError(f"{pin_path}: missing '{key}'")
