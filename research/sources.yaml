@@ -1589,6 +1589,601 @@ claims:
       type: none
       url: null
     verified_by: null
+  picrew.anthropic-building-effective-agents:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 1
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Building Effective AI Agents
+      type: vendor
+      url: https://www.anthropic.com/engineering/building-effective-agents
+    verified_by: null
+  picrew.anthropic-claude-code-auto-mode:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 7
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Claude Code auto mode
+      type: vendor
+      url: https://www.anthropic.com/engineering/claude-code-auto-mode
+    verified_by: null
+  picrew.anthropic-effective-harnesses-for-long-running-agents:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Effective harnesses for long-running agents
+      type: vendor
+      url: https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+    verified_by: null
+  picrew.anthropic-harness-design-long-running-apps:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Harness design for long-running application development
+      type: vendor
+      url: https://www.anthropic.com/engineering/harness-design-long-running-apps
+    verified_by: null
+  picrew.anthropic-how-we-contain-claude:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 6
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: How we contain Claude across products
+      type: vendor
+      url: https://www.anthropic.com/engineering/how-we-contain-claude
+    verified_by: null
+  picrew.anthropic-managed-agents:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 7
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'Scaling Managed Agents: Decoupling the brain from the hands'
+      type: vendor
+      url: https://www.anthropic.com/engineering/managed-agents
+    verified_by: null
+  picrew.anthropic-writing-tools-for-agents:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 8
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Writing effective tools for AI agents
+      type: vendor
+      url: https://www.anthropic.com/engineering/writing-tools-for-agents
+    verified_by: null
+  picrew.cognition-cloud-agents:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 7
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: What We Learned Building Cloud Agents
+      type: vendor
+      url: https://cognition.ai/blog/what-we-learned-building-cloud-agents
+    verified_by: null
+  picrew.google-agent-executor:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Introducing Agent Executor, Google's distributed Agent Runtime
+      type: vendor
+      url: https://cloud.google.com/blog/products/ai-machine-learning/agent-executor-googles-distributed-agent-runtime/
+    verified_by: null
+  picrew.gpt-5-6-harness:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: How GPT-5.6 fuses frontier intelligence with frontier efficiency
+      type: vendor
+      url: https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency/
+    verified_by: null
+  picrew.inngest-harness:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Your Agent Needs a Harness, Not a Framework
+      type: vendor
+      url: https://www.inngest.com/blog/your-agent-needs-a-harness-not-a-framework
+    verified_by: null
+  picrew.langchain-deep-agents:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 1
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Improving Deep Agents with harness engineering
+      type: vendor
+      url: https://blog.langchain.com/improving-deep-agents-with-harness-engineering/
+    verified_by: null
+  picrew.langchain-evaluating-deep-agents:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 4
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: 'Evaluating Deep Agents: Our Learnings'
+      type: vendor
+      url: https://blog.langchain.com/evaluating-deep-agents-our-learnings/
+    verified_by: null
+  picrew.openai-agents-sdk:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: The next evolution of the Agents SDK
+      type: vendor
+      url: https://openai.com/index/the-next-evolution-of-the-agents-sdk/
+    verified_by: null
+  picrew.openai-codex-windows-sandbox:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 6
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Building a safe, effective sandbox to enable Codex on Windows
+      type: vendor
+      url: https://openai.com/index/building-codex-windows-sandbox/
+    verified_by: null
+  picrew.openai-harness-engineering:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 11
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Harness engineering
+      type: vendor
+      url: https://openai.com/index/harness-engineering/
+    verified_by: null
+  picrew.openai-running-codex-safely:
+    duplicates: []
+    grades:
+    - asserted: EMERGING
+      cap: VENDOR
+      cap_evidence: VENDOR
+      cap_reasons:
+      - vendor_only
+      - lt3_independent
+      - lt2_primary
+      - independence_unset
+      - unretrieved_source
+      scope: null
+      unverified: false
+    kind: prose
+    last_verified: null
+    notes: ''
+    polarity: affirm
+    population: any
+    section: 6
+    sources:
+    - accessed: null
+      id: s1
+      independence_group: null
+      quote: null
+      reception:
+        checked: false
+        retracted: null
+      resolves_to: null
+      resolves_to_type: null
+      supports: confirms
+      title: Running Codex safely at OpenAI
+      type: vendor
+      url: https://openai.com/index/running-codex-safely/
+    verified_by: null
   plugins.spec:
     duplicates:
     - proto.plugins

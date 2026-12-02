@@ -1,9 +1,9 @@
 {
   "schema": "demiurge.claims.compiled.v1",
-  "research_version": "1.3.6",
-  "sources_sha256": "3cf49bf90e138712195a0220db477c7b480fbf98ff1d04d65e25c8b9bfcad128",
-  "research_sha256": "cec760d18b4aa175568e91c13f636f9ca34817b81c913d54ef034bc4cbcf689e",
-  "snapshot_sha256": "2904fc365bab03197653d0dcbdcf57b0c6ae366c2490590960efaa11982faf5a",
+  "research_version": "1.3.7",
+  "sources_sha256": "4fd21770e1a3071e1ab517a2fdb19ab136e83a13a3895d2137af98d29a6bb286",
+  "research_sha256": "39e0619d8ab3e97f0af786c7f1d177a8790fbf933ad70b33723eb0644d2b6bc6",
+  "snapshot_sha256": "c7b99e79d292bfc598810170c6a2c6f885d42afdc4b2cc2c84bede4c34370f12",
   "enforced": false,
   "claims": [
     {
@@ -717,6 +717,244 @@
       ]
     },
     {
+      "id": "picrew.anthropic-building-effective-agents",
+      "section": 1,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "c617d9a344ef416c55fdb654d981fb504284d42dba25ff91f2f3cb4ed71998ee",
+      "rules": []
+    },
+    {
+      "id": "picrew.anthropic-claude-code-auto-mode",
+      "section": 7,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "d4660a5927325a1ac6074806970f66ae3a76c682d0b7ccfe402f8ac5c4f534c8",
+      "rules": []
+    },
+    {
+      "id": "picrew.anthropic-effective-harnesses-for-long-running-agents",
+      "section": 11,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "038bdfd821dafd5705810dbf8409c1745bde33e10187e1afe5e78db6445a4824",
+      "rules": []
+    },
+    {
+      "id": "picrew.anthropic-harness-design-long-running-apps",
+      "section": 11,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "d8ce3136119a9186ce5db168944522fbf12178bb7d9d3f87c5a0fcecb5eed1fc",
+      "rules": []
+    },
+    {
+      "id": "picrew.anthropic-how-we-contain-claude",
+      "section": 6,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "6647af57f142bfbc1882e1cb5d181fef31596fbca923230948bccf7a56ea4557",
+      "rules": []
+    },
+    {
+      "id": "picrew.anthropic-managed-agents",
+      "section": 7,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "c03e2452076a8e3b21fc1bb78550abbb5bc1138a9cdff2bc98b7f181a16ff33a",
+      "rules": []
+    },
+    {
+      "id": "picrew.anthropic-writing-tools-for-agents",
+      "section": 8,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "77502cdbef3cabf77033b44cd15bc77f9b50f9112675f8cdb2c465fdc419be76",
+      "rules": []
+    },
+    {
+      "id": "picrew.cognition-cloud-agents",
+      "section": 7,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "98244bcc67876a3d7da1d2382e68ad36a0a8844348513e8cd3a4704127ac9179",
+      "rules": []
+    },
+    {
+      "id": "picrew.google-agent-executor",
+      "section": 11,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "8e89bcbe69c2eb1559e0dcbab71df46dae9dcf70346502789ccfea8d5630f380",
+      "rules": []
+    },
+    {
+      "id": "picrew.gpt-5-6-harness",
+      "section": 11,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "f22acd3aee1ed4d5a863a93876c83747515cce6d32c07edcae50329fc5b02fa9",
+      "rules": []
+    },
+    {
+      "id": "picrew.inngest-harness",
+      "section": 11,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "6ac759fdb7b3bcd4d9a8bf7e67ce02362d03232f4c0f3967aeb472f45a92d306",
+      "rules": []
+    },
+    {
+      "id": "picrew.langchain-deep-agents",
+      "section": 1,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "5ad38fd0a536a2b6d309f7c91445c62128861520fa8270c5a18d1976d36adbe6",
+      "rules": []
+    },
+    {
+      "id": "picrew.langchain-evaluating-deep-agents",
+      "section": 4,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "caa42bf38abe70e5273d8fdb7dbe2477c73340201fd3bc85d6a7076ece172461",
+      "rules": []
+    },
+    {
+      "id": "picrew.openai-agents-sdk",
+      "section": 11,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "653247e727f9f3d6f3369a5be0a3e337f75dd16859c9436e0a73b7968991ee72",
+      "rules": []
+    },
+    {
+      "id": "picrew.openai-codex-windows-sandbox",
+      "section": 6,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "b6e0ff3316cca9a512d17f7f0de822151a7069ee120c82a48a605a163ba68029",
+      "rules": []
+    },
+    {
+      "id": "picrew.openai-harness-engineering",
+      "section": 11,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "52e74d45ea1e5c07949279c6f23f1a056b963594b3435ac39ead0151b15d25ec",
+      "rules": []
+    },
+    {
+      "id": "picrew.openai-running-codex-safely",
+      "section": 6,
+      "grades": [
+        {
+          "scope": null,
+          "asserted": "EMERGING",
+          "effective": "VENDOR",
+          "unverified": false
+        }
+      ],
+      "claim_sha256": "33221b647c521669810c1a2e9c32c137ae74be6733b6aacf648bcaa77227fd72",
+      "rules": []
+    },
+    {
       "id": "plugins.spec",
       "section": 11,
       "grades": [
@@ -1295,7 +1533,7 @@
     "SETTLED": 47,
     "CONTESTED": 11,
     "EMERGING": 14,
-    "VENDOR": 4,
+    "VENDOR": 21,
     "UNVERIFIED": 56
   }
 }

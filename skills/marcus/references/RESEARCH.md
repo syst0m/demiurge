@@ -1,7 +1,7 @@
 # Agentic Engineering Snapshot
 
 ```yaml
-version: 1.3.6
+version: 1.3.7
 snapshot_date: 2026-12-02
 maintained_by: niccolo
 consumed_by: marcus
@@ -273,6 +273,24 @@ skill-name/
 <!-- claim:harness.swing --> `[SETTLED]` `[UNVERIFIED]` Harness swap produces 12-92% success rate swing on identical model. Up to 40x token-efficiency difference between harness configurations. See Sections 1 and 5.
 <!-- claim:harness.picrew-catalog --> `[EMERGING]` Picrew/awesome-agent-harness catalogs 375 agent-harness resources (341 GitHub projects across 9 categories; last verified 2026-10-08). Aggregator discovery index: it surfaces harness projects and blogs but cannot support a settled claim until each referenced item is traced to a primary source. [GitHub](https://github.com/Picrew/awesome-agent-harness)
 
+<!-- claim:picrew.anthropic-building-effective-agents --> `[VENDOR]` Picrew-referenced blog from anthropic-building-effective-agents — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.anthropic-claude-code-auto-mode --> `[VENDOR]` Picrew-referenced blog from anthropic-claude-code-auto-mode — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.anthropic-effective-harnesses-for-long-running-agents --> `[VENDOR]` Picrew-referenced blog from anthropic-effective-harnesses-for-long-running-agents — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.anthropic-harness-design-long-running-apps --> `[VENDOR]` Picrew-referenced blog from anthropic-harness-design-long-running-apps — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.anthropic-how-we-contain-claude --> `[VENDOR]` Picrew-referenced blog from anthropic-how-we-contain-claude — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.anthropic-managed-agents --> `[VENDOR]` Picrew-referenced blog from anthropic-managed-agents — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.anthropic-writing-tools-for-agents --> `[VENDOR]` Picrew-referenced blog from anthropic-writing-tools-for-agents — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.cognition-cloud-agents --> `[VENDOR]` Picrew-referenced blog from cognition-cloud-agents — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.google-agent-executor --> `[VENDOR]` Picrew-referenced blog from google-agent-executor — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.gpt-5-6-harness --> `[VENDOR]` Picrew-referenced blog from gpt-5-6-harness — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.inngest-harness --> `[VENDOR]` Picrew-referenced blog from inngest-harness — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.langchain-deep-agents --> `[VENDOR]` Picrew-referenced blog from langchain-deep-agents — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.langchain-evaluating-deep-agents --> `[VENDOR]` Picrew-referenced blog from langchain-evaluating-deep-agents — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.openai-agents-sdk --> `[VENDOR]` Picrew-referenced blog from openai-agents-sdk — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.openai-codex-windows-sandbox --> `[VENDOR]` Picrew-referenced blog from openai-codex-windows-sandbox — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.openai-harness-engineering --> `[VENDOR]` Picrew-referenced blog from openai-harness-engineering — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+<!-- claim:picrew.openai-running-codex-safely --> `[VENDOR]` Picrew-referenced blog from openai-running-codex-safely — vendor engineering post traced from Picrew/awesome-agent-harness catalog; needs primary-source validation in a subsequent sweep.
+
 <!-- claim:harness.new-benchmarks --> `[EMERGING]` FrontierCode (Cognition, 2026): "would a maintainer merge this?" benchmark. SWE-CI (2026): long-horizon maintenance benchmark. Both address SWE-bench reward-hacking crisis.
 
 <!-- rule:R-HARNESS-1 --> *Marcus Rule (R-HARNESS-1):* Every agent ships with explicit harness config: context compaction strategy, write-gate hooks, fresh-context reviewer pattern.
@@ -366,3 +384,4 @@ V1.0 scope: packaging only. No installation protocol, sandboxing, or permission 
 | 1.3.4 | 2026-11-03 | Niccolo | Renamed the research agent from Buckminster to Niccolo in `maintained_by` and the claim ledger. Earlier rows of this log keep the old name. No claim or grade changed. |
 | 1.3.5 | 2026-11-21 | niccolo | 1 grade raised: fail.errors-compound EMERGING→CONTESTED (Sinha 2509.09677, Liao 2602.06413); reception unchecked via Smart Citations. |
 | 1.3.6 | 2026-12-02 | niccolo | grade_cap: 2 grades lowered (ctx.cache-thrashing SETTLED→CONTESTED, eval.benchmark-integrity SETTLED→VENDOR); 56 flagged `[UNVERIFIED]`. |
+| 1.3.7 | 2026-12-02 | niccolo | grade_cap: 19 grades lowered (ctx.cache-thrashing SETTLED→CONTESTED, eval.benchmark-integrity SETTLED→VENDOR, picrew.anthropic-building-effective-agents EMERGING→VENDOR, picrew.anthropic-claude-code-auto-mode EMERGING→VENDOR, picrew.anthropic-effective-harnesses-for-long-running-agents EMERGING→VENDOR, picrew.anthropic-harness-design-long-running-apps EMERGING→VENDOR, picrew.anthropic-how-we-contain-claude EMERGING→VENDOR, picrew.anthropic-managed-agents EMERGING→VENDOR, picrew.anthropic-writing-tools-for-agents EMERGING→VENDOR, picrew.cognition-cloud-agents EMERGING→VENDOR, picrew.google-agent-executor EMERGING→VENDOR, picrew.gpt-5-6-harness EMERGING→VENDOR, picrew.inngest-harness EMERGING→VENDOR, picrew.langchain-deep-agents EMERGING→VENDOR, picrew.langchain-evaluating-deep-agents EMERGING→VENDOR, picrew.openai-agents-sdk EMERGING→VENDOR, picrew.openai-codex-windows-sandbox EMERGING→VENDOR, picrew.openai-harness-engineering EMERGING→VENDOR, picrew.openai-running-codex-safely EMERGING→VENDOR); 56 flagged `[UNVERIFIED]`. |
