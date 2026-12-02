@@ -24,9 +24,34 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Union
 
 try:
-    import yaml
+    import ruamel.yaml as yaml
+    _IS_RUAMEL = True
 except ImportError:
-    from ruamel import yaml as yaml  # Hermes venv ships ruamel.yaml, not PyYAML
+    import yaml
+    _IS_RUAMEL = False
+
+
+def yaml_load(text: str) -> Any:
+    """Load YAML under either PyYAML or ruamel.yaml (which removed safe_load)."""
+    if _IS_RUAMEL:
+        return yaml.YAML(typ="safe", pure=True).load(text)
+    return yaml.safe_load(text)
+
+
+def yaml_dump(data: Any, **kwargs: Any) -> str:
+    """Dump YAML under either PyYAML or ruamel.yaml (which removed safe_dump)."""
+    if _IS_RUAMEL:
+        import io
+        stream = io.StringIO()
+        dumper = yaml.YAML(typ="safe", pure=True)
+        dumper.width = kwargs.get("width", 4096)
+        dumper.allow_unicode = kwargs.get("allow_unicode", True)
+        dumper.default_flow_style = kwargs.get("default_flow_style", False)
+        dumper.sort_keys = kwargs.get("sort_keys", False)
+        dumper.dump(data, stream)
+        return stream.getvalue()
+    return yaml.safe_dump(data, **kwargs)
+
 
 SOURCES_SCHEMA = "demiurge.sources.v1"
 
@@ -128,7 +153,7 @@ class ParsedResearch:
 def load_sources(path: Union[str, Path]) -> Dict[str, Any]:
     """Load ``sources.yaml`` with ``yaml.safe_load``; the top level must be a mapping."""
     text = Path(path).read_text(encoding="utf-8")
-    data = yaml.safe_load(text)
+    data = yaml_load(text)
     if not isinstance(data, dict):
         raise SourcesError(f"{path}: top level is not a mapping")
     return data
@@ -136,8 +161,8 @@ def load_sources(path: Union[str, Path]) -> Dict[str, Any]:
 
 def dump_sources(data: Mapping[str, Any], path: Optional[Union[str, Path]] = None) -> str:
     """Serialize the sidecar deterministically; write it when ``path`` is given."""
-    text = yaml.safe_dump(
-        dict(data),
+    text = yaml_dump(
+        data,
         sort_keys=False,
         allow_unicode=True,
         width=4096,
