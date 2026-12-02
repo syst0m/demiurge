@@ -219,7 +219,7 @@ def check_record(
 
 def load_record(path: Path) -> Any:
     text = path.read_text(encoding="utf-8")
-    return rl.yaml.safe_load(text)
+    return rl.yaml_load(text)
 
 
 # --------------------------------------------------------------------------- #
