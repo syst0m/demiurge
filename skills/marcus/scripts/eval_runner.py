@@ -329,8 +329,9 @@ def run(command_template: str, prompt: str, settings: Path | None = None,
                                 encoding="utf-8", errors="replace",
                                 stdin=subprocess.DEVNULL, cwd=cwd,
                                 timeout=TIMEOUT_SECONDS, check=False)
-    except FileNotFoundError:
-        return f"[runner not found: {command[0]}]", False
+    except FileNotFoundError as exc:
+        # A missing cwd raises the same error as a missing runner; show the real reason.
+        return f"[runner not found: {command[0]}: {exc}]", False
     except subprocess.TimeoutExpired:
         return f"[timed out after {TIMEOUT_SECONDS}s]", False
     output = (result.stdout or "") + (("\n[stderr] " + result.stderr) if result.stderr else "")
