@@ -503,11 +503,11 @@ def main() -> int:
             return 2
         settings = build_isolation_settings(skills_dir, args.allow)
         if "{settings}" not in run_command:
-            # The Hermes CLI manages its own skill loading (--skills/--ignore-rules);
-            # it has no settings-file placeholder, so run without the claude-style
-            # isolation settings file. Isolation is then a best effort for this runner.
-            settings = None
-            print("  note: runner has no {settings} placeholder; skipping settings-file isolation")
+            print("\nREFUSED: runner template lacks {settings} placeholder.", file=sys.stderr)
+            print("Isolation injects a settings file into the runner; without the", file=sys.stderr)
+            print("placeholder the run would execute with the installed library and the", file=sys.stderr)
+            print("comparison is invalid. Pass --no-isolate (and --i-know for a baseline) to run without it.", file=sys.stderr)
+            return 2
         else:
             print(f"  isolation: {len(json.loads(settings.read_text())['skillOverrides'])} "
                   f"installed skill(s) hidden from the runner")
