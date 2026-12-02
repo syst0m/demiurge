@@ -1599,8 +1599,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1610,10 +1608,10 @@ claims:
     population: any
     section: 1
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: anthropic-2026
+      quote: Workflows are systems where LLMs and tools are orchestrated through predefined code paths.
       reception:
         checked: false
         retracted: null
@@ -1634,8 +1632,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1645,10 +1641,10 @@ claims:
     population: any
     section: 7
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: anthropic-2026
+      quote: Auto mode delegates approvals to model-based classifiers—a middle ground between manual review and no guardrails.
       reception:
         checked: false
         retracted: null
@@ -1669,8 +1665,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1680,10 +1674,10 @@ claims:
     population: any
     section: 11
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: anthropic-2026
+      quote: Because context windows are limited, agents need a way to bridge the gap between coding sessions.
       reception:
         checked: false
         retracted: null
@@ -1704,8 +1698,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1715,10 +1707,10 @@ claims:
     population: any
     section: 11
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: anthropic-2026
+      quote: a three-agent architecture—planner, generator, and evaluator—that produced rich full-stack applications over multi-hour autonomous coding sessions.
       reception:
         checked: false
         retracted: null
@@ -1739,8 +1731,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1750,10 +1740,10 @@ claims:
     population: any
     section: 6
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: anthropic-2026
+      quote: we supervise what it's able to do by enforcing access boundaries through sandboxes, virtual machines, and egress controls.
       reception:
         checked: false
         retracted: null
@@ -1774,8 +1764,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1785,10 +1773,10 @@ claims:
     population: any
     section: 7
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: anthropic-2026
+      quote: 'Managed Agents: a hosted service in the Claude Platform that runs long-horizon agents on your behalf through a small set of interfaces.'
       reception:
         checked: false
         retracted: null
@@ -1809,8 +1797,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1820,10 +1806,10 @@ claims:
     population: any
     section: 8
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: anthropic-2026
+      quote: Tools are a new kind of software which reflects a contract between deterministic systems and non-deterministic agents.
       reception:
         checked: false
         retracted: null
@@ -1844,8 +1830,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1855,10 +1839,10 @@ claims:
     population: any
     section: 7
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: cognition-2026
+      quote: "A shared kernel is a security threat: one compromised session can access every other container's filesystems."
       reception:
         checked: false
         retracted: null
@@ -1879,8 +1863,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1890,10 +1872,10 @@ claims:
     population: any
     section: 11
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: google-2026
+      quote: Agent Executor isolates components in secure-by-design sandboxes to prevent harmful side effects.
       reception:
         checked: false
         retracted: null
@@ -1914,8 +1896,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1925,10 +1905,10 @@ claims:
     population: any
     section: 11
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: openai-2026
+      quote: our agentic harness, which is used by both Codex and ChatGPT Work.
       reception:
         checked: false
         retracted: null
@@ -1949,8 +1929,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1960,10 +1938,10 @@ claims:
     population: any
     section: 11
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: inngest-2026
+      quote: The LLM is the engine. Tools are the peripherals. Memory is storage. But what connects them?
       reception:
         checked: false
         retracted: null
@@ -1984,8 +1962,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -1995,10 +1971,10 @@ claims:
     population: any
     section: 1
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: langchain-2026
+      quote: We only changed the harness.
       reception:
         checked: false
         retracted: null
@@ -2019,8 +1995,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -2030,10 +2004,10 @@ claims:
     population: any
     section: 4
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: langchain-2026
+      quote: Deep agents require bespoke test logic for each datapoint — each test case has its own success criteria.
       reception:
         checked: false
         retracted: null
@@ -2054,8 +2028,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -2065,10 +2037,10 @@ claims:
     population: any
     section: 11
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: openai-2026
+      quote: a model-native harness that lets agents work across files and tools on a computer, plus native sandbox execution
       reception:
         checked: false
         retracted: null
@@ -2089,8 +2061,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -2100,10 +2070,10 @@ claims:
     population: any
     section: 6
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: openai-2026
+      quote: Every Codex command is sandboxed from the start, and every descendant process stays inside the same boundary.
       reception:
         checked: false
         retracted: null
@@ -2124,8 +2094,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -2135,10 +2103,10 @@ claims:
     population: any
     section: 11
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: openai-2026
+      quote: the tooling, abstractions, and feedback loops that keep the codebase coherent are increasingly important.
       reception:
         checked: false
         retracted: null
@@ -2159,8 +2127,6 @@ claims:
       - vendor_only
       - lt3_independent
       - lt2_primary
-      - independence_unset
-      - unretrieved_source
       scope: null
       unverified: false
     kind: prose
@@ -2170,10 +2136,10 @@ claims:
     population: any
     section: 6
     sources:
-    - accessed: null
+    - accessed: '2026-12-02'
       id: s1
-      independence_group: null
-      quote: null
+      independence_group: openai-2026
+      quote: keep the agent inside clear technical boundaries, let developers move quickly on low-risk actions, and make higher-risk actions explicit.
       reception:
         checked: false
         retracted: null
