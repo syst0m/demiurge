@@ -171,11 +171,9 @@ flowchart TB
     style Multi fill:#faf0e6,stroke:#a5764a,color:#1a2332
 ```
 
-**Rule T-1.** `[CONTESTED §7 · ma.cognition-stance, ma.value]` Default single-agent. When
+**Rule T-1.** `[CONTESTED §7 · ma.value]` Default single-agent. When
 multi-agent pays off is contested: MAST still finds minimal gains.
-**Rule T-2.** `[SETTLED §7 · ma.cognition-stance, ma.worktree-failures]` Multi-agent only for read-heavy fan-out. Never concurrent writes.
-**Rule T-3.** `[SETTLED §7 · ma.cognition-stance]` Never pair a weak primary with a strong helper — the weak model cannot tell when to
-escalate.
+**Rule T-2.** `[SETTLED §7 · ma.worktree-failures]` Multi-agent only for read-heavy fan-out. Never concurrent writes.
 
 ---
 
